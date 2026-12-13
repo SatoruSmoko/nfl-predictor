@@ -175,13 +175,16 @@
           </div>
           <div class="card">
             <div class="card-head"><h2>Refresh</h2></div>
-            <p class="muted small">Refreshes write the same files the PowerShell CLI uses. Run one at a time.</p>
+            <p class="muted small">Refreshes write the same files the PowerShell CLI uses. Run one at a time. Games that have already kicked off are skipped, so live and final games are never re-priced.</p>
             <div class="refresh-actions">
               <button id="btn-logs" class="btn" type="button">
                 <span>Game logs (ESPN)</span><small>Last-5 history · ~1–3 min</small>
               </button>
               <button id="btn-h2h" class="btn" type="button">
-                <span>Head-to-head (ESPN)</span><small>Rebuild h2h.json · ~1–2 min</small>
+                <span>Head-to-head (ESPN)</span><small>upcoming games · ~1–2 min</small>
+              </button>
+              <button id="btn-game-lines" class="btn" type="button">
+                <span>Game lines (ESPN)</span><small>spreads/totals · upcoming only</small>
               </button>
             </div>
             <div class="key-box">
@@ -189,7 +192,7 @@
                 <input type="password" id="odds-key" placeholder="Paste a key to fetch real book lines">
               </label>
               <button id="btn-lines" class="btn" type="button">
-                <span>Fetch book lines</span><small>props-lines CSV · uses quota</small>
+                <span>Player props</span><small>props-lines CSV · upcoming only · uses quota</small>
               </button>
               <p id="odds-hint" class="muted small"></p>
             </div>

@@ -104,8 +104,8 @@ On Render, Railway, Fly.io or a VPS:
 - Mount a persistent volume at `/app/data` (or set `DATA_DIR` to a writable
   path). Refreshes rewrite the cache files there; without a volume they reset on
   redeploy.
-- Optional: set `ODDS_API_KEY` to enable **Fetch book lines** without pasting a
-  key in the UI. A pasted key is used for that request only and is never stored.
+- Optional: set `ODDS_API_KEY` to enable the **Player props** refresh without
+  pasting a key in the UI. A pasted key is used for that request only and is never stored.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -117,8 +117,13 @@ On Render, Railway, Fly.io or a VPS:
 | `DATA_DIR` | `./data` | where slates, usage, lines and logs live |
 
 The **Tools & data** tab shows what is loaded and can refresh game logs,
-head-to-head results and book lines. Refreshes write the same files the CLI
-uses, so the PowerShell commands and the web app stay interchangeable.
+head-to-head results, game lines and player props. Refreshes write the same
+files the CLI uses, so the PowerShell commands and the web app stay
+interchangeable. Games whose kickoff has passed are skipped: live and final
+games are never re-priced, and a props refresh only prices the games still to
+come. **Game lines (ESPN)** updates spreads/totals/moneylines without touching
+the player-prop CSV; if ESPN has no full odds for a game, its existing line is
+kept. **Player props** updates the prop lines without touching the slate lines.
 
 ### Last-5 hit indicator
 
@@ -153,6 +158,11 @@ available); click a row to filter the table to that player. The search box also
 understands `QB`, `quarterback`, `RB`, `running back`, `WR`, `wide receiver`,
 `TE` and `tight end`, including plurals.
 
+The same search box matches teams as well as players: `Eagles`,
+`Philadelphia`, `PHI`, `Bills` or `Buffalo` all filter the target table and
+both boards to that team's players. Short terms match abbreviations exactly,
+so `PHI` shows Eagles players only and does not also pull in the Dolphins.
+
 ### Web files
 
 | File | Purpose |
@@ -163,14 +173,20 @@ understands `QB`, `quarterback`, `RB`, `running back`, `WR`, `wide receiver`,
 | `lib/logs.js` | ESPN roster + game-log fetcher (writes `player-logs-<season>.json`) |
 | `lib/h2h.js` | ESPN scoreboard fetcher (writes `h2h.json`) |
 | `lib/odds.js` | The Odds API line fetcher (writes `props-lines-*.csv`) |
+| `lib/espn.js` | shared ESPN scoreboard parsing (teams, kickoffs, odds) |
+| `lib/game-lines.js` | refreshes slate spreads/totals/moneylines from ESPN |
+| `lib/schedule.js` | kickoff/`gameStarted` helpers shared by every refresh |
+| `lib/teams.js` | team name/city/nickname index used by the team search |
 | `public/` | responsive dashboard (no framework, no build step) |
 | `scripts/fetch-logs.js` | CLI wrapper for the game-log refresh |
 | `scripts/build-slate.js` | builds a weekly slate from ESPN's scoreboard + odds |
 | `test/parity.test.js` | diffs the Node model against `results\*.csv` |
 | `test/streaks.test.js` | L5 cutoff, direction, short-sample and filter tests |
+| `test/schedule.test.js` | kickoff conversion, started-game and team-search tests |
+| `test/refresh.test.js` | started-game guards for prop and game-line refreshes |
 
 ```powershell
-node --test   # model parity + last-5 tests
+node --test   # model parity, last-5, kickoff and refresh tests
 ```
 
 ## Desktop app

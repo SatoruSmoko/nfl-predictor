@@ -12,6 +12,8 @@ import { runPredictor, runProps, annotateStreaks, selectGameRows } from "./lib/m
 import { buildLogs } from "./lib/logs.js";
 import { fetchLines } from "./lib/odds.js";
 import { buildH2H } from "./lib/h2h.js";
+import { refreshGameLines } from "./lib/game-lines.js";
+import { teamIndex } from "./lib/teams.js";
 
 const ROOT = path.resolve(fileURLToPath(new URL(".", import.meta.url)));
 const PUBLIC = path.join(ROOT, "public");
@@ -186,6 +188,7 @@ function buildDashboard(slate, query) {
 
   return {
     slate: slateMeta(slate),
+    teams: teamIndex(slate.games),
     scope: { all: scopeAll, date: pred.params.date },
     params: {
       perGame, minZ, minHits, streakOnly, showAll, sort, position,
@@ -320,6 +323,19 @@ async function handleApi(req, res, url) {
     }
   }
 
+  if (p === "/api/refresh/game-lines" && req.method === "POST") {
+    if (refreshing) return json(res, 409, { error: "Another refresh is already running." });
+    const body = await readBody(req);
+    const slate = resolveSlate(body.slate || url.searchParams.get("slate"));
+    refreshing = "game-lines";
+    try {
+      const result = await refreshGameLines({ slate });
+      return json(res, 200, { ok: true, ...result });
+    } finally {
+      refreshing = null;
+    }
+  }
+
   if (p === "/api/refresh/h2h" && req.method === "POST") {
     if (refreshing) return json(res, 409, { error: "Another refresh is already running." });
     const body = await readBody(req);
@@ -373,7 +389,7 @@ const server = http.createServer(async (req, res) => {
     }
     return serveStatic(req, res, url);
   } catch (err) {
-    const status = /not found|invalid|no slate|no usage|no .* (file|found)/i.test(err.message) ? 400 : 500;
+    const status = /not found|invalid|no slate|no usage|no .* (file|found)|already kicked off|no upcoming/i.test(err.message) ? 400 : 500;
     if (!res.headersSent) return json(res, status, { error: err.message });
     res.end();
   }

@@ -226,10 +226,42 @@ function allPropRows() {
   return (d.props.games || []).flatMap((g) => g.rows || []);
 }
 
+function teamSearchText(abbr) {
+  const teams = (state.dashboard && state.dashboard.teams) || {};
+  const t = teams[String(abbr || "").toUpperCase()];
+  return t ? t.search : "";
+}
+
 function propHaystack(r) {
-  return [r.player, r.team, r.prop, r.game, r.pos, POS_NAMES[r.pos]]
+  return [r.player, r.team, teamSearchText(r.team), r.prop, r.game, r.pos, POS_NAMES[r.pos]]
     .map((v) => String(v || "").toLowerCase())
     .join(" ");
+}
+
+// Short terms such as "phi" or "kc" should match a team abbreviation exactly,
+// not a fragment of a longer word ("dol-phins") or the opponent in the game
+// string. Longer terms still search every field, including the matchup.
+function matchesSearch(r, term) {
+  if (term.length > 3) return propHaystack(r).includes(term);
+  return [r.player, r.team, teamSearchText(r.team), r.prop, r.pos, POS_NAMES[r.pos]]
+    .map((v) => String(v || "").toLowerCase())
+    .join(" ")
+    .split(/[^a-z0-9]+/)
+    .some((token) => token === term);
+}
+
+// Position dropdown/search plus the free-text search, without the 400-row cap.
+// Used by both boards so a team search filters them the same way it filters
+// the target table.
+function searchFilteredRows(rows) {
+  const f = state.filters;
+  const activePos = f.position || positionFromSearch(f.search);
+  let out = activePos ? rows.filter((r) => r.pos === activePos) : rows;
+  const search = f.search.trim().toLowerCase();
+  if (search && !positionFromSearch(search)) {
+    out = out.filter((r) => matchesSearch(r, search));
+  }
+  return out;
 }
 
 // "qb", "QBs", "quarterback" or "wide receivers" should filter by position
@@ -256,7 +288,7 @@ function visiblePropRows() {
     const searchPos = positionFromSearch(search);
     let rows = searchPos
       ? allPropRows().filter((r) => r.pos === searchPos)
-      : allPropRows().filter((r) => propHaystack(r).includes(search));
+      : allPropRows().filter((r) => matchesSearch(r, search));
     if (f.position) rows = rows.filter((r) => r.pos === f.position);
     if (f.minHits > 0) rows = rows.filter((r) => r.l5N >= 5 && r.l5Hits >= f.minHits);
     if (f.streakOnly) rows = rows.filter((r) => r.streak);
@@ -349,8 +381,7 @@ function renderStreakBoard() {
   const note = $("#streak-note");
   const f = state.filters;
   const activePos = f.position || positionFromSearch(f.search);
-  let rows = allPropRows();
-  if (activePos) rows = rows.filter((r) => r.pos === activePos);
+  const rows = searchFilteredRows(allPropRows());
   const logs = d.props.logs || {};
 
   if (!logs.available) {
@@ -451,9 +482,10 @@ function renderPositionBoard() {
 
   const activePos = f.position || positionFromSearch(f.search);
   const positions = activePos ? POSITIONS.filter((p) => p === activePos) : POSITIONS;
+  const scoped = searchFilteredRows(base);
   grid.classList.toggle("single", Boolean(activePos));
   const groups = positions.map((pos) => {
-    let rows = base.filter((r) => r.pos === pos);
+    let rows = scoped.filter((r) => r.pos === pos);
     if (f.minHits > 0) rows = rows.filter((r) => r.l5N >= 5 && r.l5Hits >= f.minHits);
     if (f.streakOnly) rows = rows.filter((r) => r.streak);
     rows = rows.filter((r) => Math.abs(r.zRaw) >= f.minZ);
@@ -562,6 +594,7 @@ async function runJob(kind) {
   const labels = {
     logs: "Refreshing game logs from ESPN...",
     h2h: "Rebuilding head-to-head cache from ESPN...",
+    "game-lines": "Refreshing game lines from ESPN...",
     lines: "Fetching player prop lines from The Odds API..."
   };
   overlay(labels[kind] || "Working...");
@@ -575,8 +608,23 @@ async function runJob(kind) {
 
     let msg = "Done.";
     if (kind === "logs") msg = `${res.counts.players} player logs for ${res.season} (${res.counts.failed} failed, ${res.counts.missing} unmatched) in ${res.seconds}s.`;
-    if (kind === "h2h") msg = `${res.pairs} matchup(s), ${res.games} game(s) cached in ${res.seconds}s.`;
-    if (kind === "lines") msg = `${res.rows} line(s) from ${res.events} event(s).`;
+    if (kind === "h2h") {
+      const skipped = (res.skippedStarted || []).length;
+      msg = `${res.pairs} matchup(s), ${res.games} game(s) cached in ${res.seconds}s` +
+        (skipped ? ` · ${skipped} started game(s) skipped.` : ".");
+    }
+    if (kind === "lines") {
+      const skipped = (res.skippedStarted || []).length;
+      msg = `${res.rows} prop line(s) from ${res.events} upcoming game(s)` +
+        (skipped ? ` · ${skipped} started game(s) skipped.` : ".");
+    }
+    if (kind === "game-lines") {
+      const skipped = (res.skippedStarted || []).length;
+      const unpriced = (res.unpriced || []).length;
+      msg = `${res.updated} game line(s) updated` +
+        (skipped ? ` · ${skipped} started game(s) skipped` : "") +
+        (unpriced ? ` · ${unpriced} kept (no full odds)` : "") + ".";
+    }
     toast(msg);
     jobLog(JSON.stringify(res, null, 2));
 
@@ -704,6 +752,7 @@ function bindControls() {
 
   $("#btn-logs").addEventListener("click", () => runJob("logs"));
   $("#btn-h2h").addEventListener("click", () => runJob("h2h"));
+  $("#btn-game-lines").addEventListener("click", () => runJob("game-lines"));
   $("#btn-lines").addEventListener("click", () => runJob("lines"));
 }
 
