@@ -1,0 +1,263 @@
+{
+  "season": 2026,
+  "updated": "2026-11-15",
+  "source": "2026 depth-chart snapshot (skill positions). Roles drive volume shares in Props-NFL.ps1; edit names/roles here when depth charts move.",
+  "teams": {
+    "NE": [
+      { "name": "Drake Maye", "role": "QB" },
+      { "name": "TreVeyon Henderson", "role": "RB1" },
+      { "name": "Rhamondre Stevenson", "role": "RB2" },
+      { "name": "Stefon Diggs", "role": "WR1" },
+      { "name": "DeMario Douglas", "role": "WR2" },
+      { "name": "Hunter Henry", "role": "TE1" }
+    ],
+    "DET": [
+      { "name": "Jared Goff", "role": "QB" },
+      { "name": "Jahmyr Gibbs", "role": "RB1" },
+      { "name": "David Montgomery", "role": "RB2" },
+      { "name": "Amon-Ra St. Brown", "role": "WR1" },
+      { "name": "Jameson Williams", "role": "WR2" },
+      { "name": "Sam LaPorta", "role": "TE1" }
+    ],
+    "KC": [
+      { "name": "Patrick Mahomes", "role": "QB" },
+      { "name": "Isiah Pacheco", "role": "RB1" },
+      { "name": "Kareem Hunt", "role": "RB2" },
+      { "name": "Rashee Rice", "role": "WR1" },
+      { "name": "Xavier Worthy", "role": "WR2" },
+      { "name": "Travis Kelce", "role": "TE1" }
+    ],
+    "ATL": [
+      { "name": "Michael Penix Jr.", "role": "QB" },
+      { "name": "Bijan Robinson", "role": "RB1" },
+      { "name": "Tyler Allgeier", "role": "RB2" },
+      { "name": "Drake London", "role": "WR1" },
+      { "name": "Darnell Mooney", "role": "WR2" },
+      { "name": "Kyle Pitts", "role": "TE1" }
+    ],
+    "BUF": [
+      { "name": "Josh Allen", "role": "QB" },
+      { "name": "James Cook", "role": "RB1" },
+      { "name": "Ray Davis", "role": "RB2" },
+      { "name": "Khalil Shakir", "role": "WR1" },
+      { "name": "Keon Coleman", "role": "WR2" },
+      { "name": "Dalton Kincaid", "role": "TE1" }
+    ],
+    "NYJ": [
+      { "name": "Justin Fields", "role": "QB" },
+      { "name": "Breece Hall", "role": "RB1" },
+      { "name": "Braelon Allen", "role": "RB2" },
+      { "name": "Garrett Wilson", "role": "WR1" },
+      { "name": "Allen Lazard", "role": "WR2" },
+      { "name": "Tyler Conklin", "role": "TE1" }
+    ],
+    "CAR": [
+      { "name": "Bryce Young", "role": "QB" },
+      { "name": "Rico Dowdle", "role": "RB1" },
+      { "name": "Chuba Hubbard", "role": "RB2" },
+      { "name": "Tetairoa McMillan", "role": "WR1" },
+      { "name": "Xavier Legette", "role": "WR2" },
+      { "name": "Ja'Tavion Sanders", "role": "TE1" }
+    ],
+    "NO": [
+      { "name": "Derek Carr", "role": "QB" },
+      { "name": "Alvin Kamara", "role": "RB1" },
+      { "name": "Kendre Miller", "role": "RB2" },
+      { "name": "Chris Olave", "role": "WR1" },
+      { "name": "Rashid Shaheed", "role": "WR2" },
+      { "name": "Juwan Johnson", "role": "TE1" }
+    ],
+    "HOU": [
+      { "name": "C.J. Stroud", "role": "QB" },
+      { "name": "Joe Mixon", "role": "RB1" },
+      { "name": "Dameon Pierce", "role": "RB2" },
+      { "name": "Nico Collins", "role": "WR1" },
+      { "name": "Tank Dell", "role": "WR2" },
+      { "name": "Dalton Schultz", "role": "TE1" }
+    ],
+    "CLE": [
+      { "name": "Shedeur Sanders", "role": "QB" },
+      { "name": "Quinshon Judkins", "role": "RB1" },
+      { "name": "Jerome Ford", "role": "RB2" },
+      { "name": "Jerry Jeudy", "role": "WR1" },
+      { "name": "Cedric Tillman", "role": "WR2" },
+      { "name": "David Njoku", "role": "TE1" }
+    ],
+    "MIN": [
+      { "name": "J.J. McCarthy", "role": "QB" },
+      { "name": "Aaron Jones", "role": "RB1" },
+      { "name": "Jordan Mason", "role": "RB2" },
+      { "name": "Justin Jefferson", "role": "WR1" },
+      { "name": "Jordan Addison", "role": "WR2" },
+      { "name": "T.J. Hockenson", "role": "TE1" }
+    ],
+    "GB": [
+      { "name": "Jordan Love", "role": "QB" },
+      { "name": "Josh Jacobs", "role": "RB1" },
+      { "name": "Emanuel Wilson", "role": "RB2" },
+      { "name": "Jayden Reed", "role": "WR1" },
+      { "name": "Romeo Doubs", "role": "WR2" },
+      { "name": "Tucker Kraft", "role": "TE1" }
+    ],
+    "MIA": [
+      { "name": "Tua Tagovailoa", "role": "QB" },
+      { "name": "De'Von Achane", "role": "RB1" },
+      { "name": "Jaylen Wright", "role": "RB2" },
+      { "name": "Tyreek Hill", "role": "WR1" },
+      { "name": "Jaylen Waddle", "role": "WR2" },
+      { "name": "Jonnu Smith", "role": "TE1" }
+    ],
+    "IND": [
+      { "name": "Daniel Jones", "role": "QB" },
+      { "name": "Jonathan Taylor", "role": "RB1" },
+      { "name": "Tyler Goodson", "role": "RB2" },
+      { "name": "Michael Pittman Jr.", "role": "WR1" },
+      { "name": "Josh Downs", "role": "WR2" },
+      { "name": "Tyler Warren", "role": "TE1" }
+    ],
+    "JAX": [
+      { "name": "Trevor Lawrence", "role": "QB" },
+      { "name": "Travis Etienne", "role": "RB1" },
+      { "name": "Tank Bigsby", "role": "RB2" },
+      { "name": "Brian Thomas Jr.", "role": "WR1" },
+      { "name": "Parker Washington", "role": "WR2" },
+      { "name": "Brenton Strange", "role": "TE1" }
+    ],
+    "TEN": [
+      { "name": "Cam Ward", "role": "QB" },
+      { "name": "Tony Pollard", "role": "RB1" },
+      { "name": "Tyjae Spears", "role": "RB2" },
+      { "name": "Calvin Ridley", "role": "WR1" },
+      { "name": "Elic Ayomanor", "role": "WR2" },
+      { "name": "Chig Okonkwo", "role": "TE1" }
+    ],
+    "LAR": [
+      { "name": "Matthew Stafford", "role": "QB" },
+      { "name": "Kyren Williams", "role": "RB1" },
+      { "name": "Blake Corum", "role": "RB2" },
+      { "name": "Puka Nacua", "role": "WR1" },
+      { "name": "Davante Adams", "role": "WR2" },
+      { "name": "Tyler Higbee", "role": "TE1" }
+    ],
+    "ARI": [
+      { "name": "Kyler Murray", "role": "QB" },
+      { "name": "James Conner", "role": "RB1" },
+      { "name": "Trey Benson", "role": "RB2" },
+      { "name": "Marvin Harrison Jr.", "role": "WR1" },
+      { "name": "Michael Wilson", "role": "WR2" },
+      { "name": "Trey McBride", "role": "TE1" }
+    ],
+    "SEA": [
+      { "name": "Sam Darnold", "role": "QB" },
+      { "name": "Kenneth Walker III", "role": "RB1" },
+      { "name": "Zach Charbonnet", "role": "RB2" },
+      { "name": "Jaxon Smith-Njigba", "role": "WR1" },
+      { "name": "Cooper Kupp", "role": "WR2" },
+      { "name": "AJ Barner", "role": "TE1" }
+    ],
+    "LV": [
+      { "name": "Geno Smith", "role": "QB" },
+      { "name": "Ashton Jeanty", "role": "RB1" },
+      { "name": "Zamir White", "role": "RB2" },
+      { "name": "Jakobi Meyers", "role": "WR1" },
+      { "name": "Tre Tucker", "role": "WR2" },
+      { "name": "Brock Bowers", "role": "TE1" }
+    ],
+    "SF": [
+      { "name": "Brock Purdy", "role": "QB" },
+      { "name": "Christian McCaffrey", "role": "RB1" },
+      { "name": "Isaac Guerendo", "role": "RB2" },
+      { "name": "Ricky Pearsall", "role": "WR1" },
+      { "name": "Jauan Jennings", "role": "WR2" },
+      { "name": "George Kittle", "role": "TE1" }
+    ],
+    "DAL": [
+      { "name": "Dak Prescott", "role": "QB" },
+      { "name": "Javonte Williams", "role": "RB1" },
+      { "name": "Miles Sanders", "role": "RB2" },
+      { "name": "CeeDee Lamb", "role": "WR1" },
+      { "name": "George Pickens", "role": "WR2" },
+      { "name": "Jake Ferguson", "role": "TE1" }
+    ],
+    "PIT": [
+      { "name": "Aaron Rodgers", "role": "QB" },
+      { "name": "Jaylen Warren", "role": "RB1" },
+      { "name": "Kaleb Johnson", "role": "RB2" },
+      { "name": "DK Metcalf", "role": "WR1" },
+      { "name": "Calvin Austin III", "role": "WR2" },
+      { "name": "Pat Freiermuth", "role": "TE1" }
+    ],
+    "CIN": [
+      { "name": "Joe Burrow", "role": "QB" },
+      { "name": "Chase Brown", "role": "RB1" },
+      { "name": "Samaje Perine", "role": "RB2" },
+      { "name": "Ja'Marr Chase", "role": "WR1" },
+      { "name": "Tee Higgins", "role": "WR2" },
+      { "name": "Mike Gesicki", "role": "TE1" }
+    ],
+    "LAC": [
+      { "name": "Justin Herbert", "role": "QB" },
+      { "name": "Omarion Hampton", "role": "RB1" },
+      { "name": "Najee Harris", "role": "RB2" },
+      { "name": "Ladd McConkey", "role": "WR1" },
+      { "name": "Quentin Johnston", "role": "WR2" },
+      { "name": "Oronde Gadsden II", "role": "TE1" }
+    ],
+    "BAL": [
+      { "name": "Lamar Jackson", "role": "QB" },
+      { "name": "Derrick Henry", "role": "RB1" },
+      { "name": "Justice Hill", "role": "RB2" },
+      { "name": "Zay Flowers", "role": "WR1" },
+      { "name": "Rashod Bateman", "role": "WR2" },
+      { "name": "Mark Andrews", "role": "TE1" }
+    ],
+    "CHI": [
+      { "name": "Caleb Williams", "role": "QB" },
+      { "name": "D'Andre Swift", "role": "RB1" },
+      { "name": "Roschon Johnson", "role": "RB2" },
+      { "name": "Rome Odunze", "role": "WR1" },
+      { "name": "DJ Moore", "role": "WR2" },
+      { "name": "Cole Kmet", "role": "TE1" }
+    ],
+    "PHI": [
+      { "name": "Jalen Hurts", "role": "QB" },
+      { "name": "Saquon Barkley", "role": "RB1" },
+      { "name": "Kenneth Gainwell", "role": "RB2" },
+      { "name": "A.J. Brown", "role": "WR1" },
+      { "name": "DeVonta Smith", "role": "WR2" },
+      { "name": "Dallas Goedert", "role": "TE1" }
+    ],
+    "TB": [
+      { "name": "Baker Mayfield", "role": "QB" },
+      { "name": "Bucky Irving", "role": "RB1" },
+      { "name": "Rachaad White", "role": "RB2" },
+      { "name": "Mike Evans", "role": "WR1" },
+      { "name": "Chris Godwin", "role": "WR2" },
+      { "name": "Cade Otton", "role": "TE1" }
+    ],
+    "DEN": [
+      { "name": "Bo Nix", "role": "QB" },
+      { "name": "J.K. Dobbins", "role": "RB1" },
+      { "name": "RJ Harvey", "role": "RB2" },
+      { "name": "Courtland Sutton", "role": "WR1" },
+      { "name": "Marvin Mims Jr.", "role": "WR2" },
+      { "name": "Evan Engram", "role": "TE1" }
+    ],
+    "NYG": [
+      { "name": "Jaxson Dart", "role": "QB" },
+      { "name": "Tyrone Tracy Jr.", "role": "RB1" },
+      { "name": "Devin Singletary", "role": "RB2" },
+      { "name": "Malik Nabers", "role": "WR1" },
+      { "name": "Darius Slayton", "role": "WR2" },
+      { "name": "Theo Johnson", "role": "TE1" }
+    ],
+    "WAS": [
+      { "name": "Jayden Daniels", "role": "QB" },
+      { "name": "Brian Robinson Jr.", "role": "RB1" },
+      { "name": "Austin Ekeler", "role": "RB2" },
+      { "name": "Terry McLaurin", "role": "WR1" },
+      { "name": "Deebo Samuel", "role": "WR2" },
+      { "name": "Zach Ertz", "role": "TE1" }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nfl-predictor-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web version of the NFL win-probability and player-prop model, with last-5-game hit streaks.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "logs": "node scripts/fetch-logs.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

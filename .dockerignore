@@ -1,0 +1,13 @@
+node_modules
+dist
+results
+src
+assets
+tools
+test
+.git
+.gitignore
+Dockerfile
+.dockerignore
+*.ps1
+*.md

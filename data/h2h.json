@@ -1,0 +1,2063 @@
+{
+  "generated": "2026-12-11T19:52:38.321Z",
+  "source": "ESPN public scoreboard API (site.api.espn.com), regular season + postseason",
+  "seasons": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020
+  ],
+  "pairs": {
+    "SEA|SF": {
+      "teams": [
+        "SEA",
+        "SF"
+      ],
+      "games": [
+        {
+          "id": "401873091",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "SF",
+          "away": "SEA",
+          "homeScore": 20,
+          "awayScore": 17,
+          "winner": "SF"
+        },
+        {
+          "id": "401872992",
+          "season": 2026,
+          "week": 5,
+          "postseason": false,
+          "date": "2026-10-11",
+          "home": "SEA",
+          "away": "SF",
+          "homeScore": 29,
+          "awayScore": 32,
+          "winner": "SF"
+        },
+        {
+          "id": "401772984",
+          "season": 2025,
+          "week": 2,
+          "postseason": true,
+          "date": "2026-01-18",
+          "home": "SEA",
+          "away": "SF",
+          "homeScore": 41,
+          "awayScore": 6,
+          "winner": "SEA"
+        },
+        {
+          "id": "401772961",
+          "season": 2025,
+          "week": 18,
+          "postseason": false,
+          "date": "2026-01-04",
+          "home": "SF",
+          "away": "SEA",
+          "homeScore": 3,
+          "awayScore": 13,
+          "winner": "SEA"
+        },
+        {
+          "id": "401772831",
+          "season": 2025,
+          "week": 1,
+          "postseason": false,
+          "date": "2025-09-07",
+          "home": "SEA",
+          "away": "SF",
+          "homeScore": 13,
+          "awayScore": 17,
+          "winner": "SF"
+        },
+        {
+          "id": "401671757",
+          "season": 2024,
+          "week": 11,
+          "postseason": false,
+          "date": "2024-11-17",
+          "home": "SF",
+          "away": "SEA",
+          "homeScore": 17,
+          "awayScore": 20,
+          "winner": "SEA"
+        },
+        {
+          "id": "401671819",
+          "season": 2024,
+          "week": 6,
+          "postseason": false,
+          "date": "2024-10-11",
+          "home": "SEA",
+          "away": "SF",
+          "homeScore": 24,
+          "awayScore": 36,
+          "winner": "SF"
+        },
+        {
+          "id": "401547589",
+          "season": 2023,
+          "week": 14,
+          "postseason": false,
+          "date": "2023-12-10",
+          "home": "SF",
+          "away": "SEA",
+          "homeScore": 28,
+          "awayScore": 16,
+          "winner": "SF"
+        }
+      ]
+    },
+    "MIA|NYJ": {
+      "teams": [
+        "MIA",
+        "NYJ"
+      ],
+      "games": [
+        {
+          "id": "401873089",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "MIA",
+          "away": "NYJ",
+          "homeScore": 12,
+          "awayScore": 23,
+          "winner": "NYJ"
+        },
+        {
+          "id": "401873015",
+          "season": 2026,
+          "week": 7,
+          "postseason": false,
+          "date": "2026-10-25",
+          "home": "NYJ",
+          "away": "MIA",
+          "homeScore": 25,
+          "awayScore": 28,
+          "winner": "MIA"
+        },
+        {
+          "id": "401772790",
+          "season": 2025,
+          "week": 14,
+          "postseason": false,
+          "date": "2025-12-07",
+          "home": "NYJ",
+          "away": "MIA",
+          "homeScore": 10,
+          "awayScore": 34,
+          "winner": "MIA"
+        },
+        {
+          "id": "401772813",
+          "season": 2025,
+          "week": 4,
+          "postseason": false,
+          "date": "2025-09-29",
+          "home": "MIA",
+          "away": "NYJ",
+          "homeScore": 27,
+          "awayScore": 21,
+          "winner": "MIA"
+        },
+        {
+          "id": "401671833",
+          "season": 2024,
+          "week": 18,
+          "postseason": false,
+          "date": "2025-01-05",
+          "home": "NYJ",
+          "away": "MIA",
+          "homeScore": 32,
+          "awayScore": 20,
+          "winner": "NYJ"
+        },
+        {
+          "id": "401671848",
+          "season": 2024,
+          "week": 14,
+          "postseason": false,
+          "date": "2024-12-08",
+          "home": "MIA",
+          "away": "NYJ",
+          "homeScore": 32,
+          "awayScore": 26,
+          "winner": "MIA"
+        },
+        {
+          "id": "401547594",
+          "season": 2023,
+          "week": 15,
+          "postseason": false,
+          "date": "2023-12-17",
+          "home": "MIA",
+          "away": "NYJ",
+          "homeScore": 30,
+          "awayScore": 0,
+          "winner": "MIA"
+        },
+        {
+          "id": "401547242",
+          "season": 2023,
+          "week": 12,
+          "postseason": false,
+          "date": "2023-11-24",
+          "home": "NYJ",
+          "away": "MIA",
+          "homeScore": 13,
+          "awayScore": 34,
+          "winner": "MIA"
+        }
+      ]
+    },
+    "CAR|TB": {
+      "teams": [
+        "CAR",
+        "TB"
+      ],
+      "games": [
+        {
+          "id": "401873094",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-12-01",
+          "home": "TB",
+          "away": "CAR",
+          "homeScore": 20,
+          "awayScore": 38,
+          "winner": "CAR"
+        },
+        {
+          "id": "401873018",
+          "season": 2026,
+          "week": 7,
+          "postseason": false,
+          "date": "2026-10-25",
+          "home": "CAR",
+          "away": "TB",
+          "homeScore": 13,
+          "awayScore": 43,
+          "winner": "TB"
+        },
+        {
+          "id": "401772969",
+          "season": 2025,
+          "week": 18,
+          "postseason": false,
+          "date": "2026-01-03",
+          "home": "TB",
+          "away": "CAR",
+          "homeScore": 16,
+          "awayScore": 14,
+          "winner": "TB"
+        },
+        {
+          "id": "401772912",
+          "season": 2025,
+          "week": 16,
+          "postseason": false,
+          "date": "2025-12-21",
+          "home": "CAR",
+          "away": "TB",
+          "homeScore": 23,
+          "awayScore": 20,
+          "winner": "CAR"
+        },
+        {
+          "id": "401671653",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-29",
+          "home": "TB",
+          "away": "CAR",
+          "homeScore": 48,
+          "awayScore": 14,
+          "winner": "TB"
+        },
+        {
+          "id": "401671752",
+          "season": 2024,
+          "week": 13,
+          "postseason": false,
+          "date": "2024-12-01",
+          "home": "CAR",
+          "away": "TB",
+          "homeScore": 23,
+          "awayScore": 26,
+          "winner": "TB"
+        },
+        {
+          "id": "401547640",
+          "season": 2023,
+          "week": 18,
+          "postseason": false,
+          "date": "2024-01-07",
+          "home": "CAR",
+          "away": "TB",
+          "homeScore": 0,
+          "awayScore": 9,
+          "winner": "TB"
+        },
+        {
+          "id": "401547569",
+          "season": 2023,
+          "week": 13,
+          "postseason": false,
+          "date": "2023-12-03",
+          "home": "TB",
+          "away": "CAR",
+          "homeScore": 21,
+          "awayScore": 18,
+          "winner": "TB"
+        }
+      ]
+    },
+    "DAL|PHI": {
+      "teams": [
+        "DAL",
+        "PHI"
+      ],
+      "games": [
+        {
+          "id": "401873080",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-26",
+          "home": "DAL",
+          "away": "PHI",
+          "homeScore": 38,
+          "awayScore": 39,
+          "winner": "PHI"
+        },
+        {
+          "id": "401873009",
+          "season": 2026,
+          "week": 7,
+          "postseason": false,
+          "date": "2026-10-27",
+          "home": "PHI",
+          "away": "DAL",
+          "homeScore": 21,
+          "awayScore": 38,
+          "winner": "DAL"
+        },
+        {
+          "id": "401772890",
+          "season": 2025,
+          "week": 12,
+          "postseason": false,
+          "date": "2025-11-23",
+          "home": "DAL",
+          "away": "PHI",
+          "homeScore": 24,
+          "awayScore": 21,
+          "winner": "DAL"
+        },
+        {
+          "id": "401772510",
+          "season": 2025,
+          "week": 1,
+          "postseason": false,
+          "date": "2025-09-05",
+          "home": "PHI",
+          "away": "DAL",
+          "homeScore": 24,
+          "awayScore": 20,
+          "winner": "PHI"
+        },
+        {
+          "id": "401671765",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-29",
+          "home": "PHI",
+          "away": "DAL",
+          "homeScore": 41,
+          "awayScore": 7,
+          "winner": "PHI"
+        },
+        {
+          "id": "401671676",
+          "season": 2024,
+          "week": 10,
+          "postseason": false,
+          "date": "2024-11-10",
+          "home": "DAL",
+          "away": "PHI",
+          "homeScore": 6,
+          "awayScore": 34,
+          "winner": "PHI"
+        },
+        {
+          "id": "401547590",
+          "season": 2023,
+          "week": 14,
+          "postseason": false,
+          "date": "2023-12-11",
+          "home": "DAL",
+          "away": "PHI",
+          "homeScore": 33,
+          "awayScore": 13,
+          "winner": "DAL"
+        },
+        {
+          "id": "401547522",
+          "season": 2023,
+          "week": 9,
+          "postseason": false,
+          "date": "2023-11-05",
+          "home": "PHI",
+          "away": "DAL",
+          "homeScore": 28,
+          "awayScore": 23,
+          "winner": "PHI"
+        }
+      ]
+    },
+    "JAX|TEN": {
+      "teams": [
+        "JAX",
+        "TEN"
+      ],
+      "games": [
+        {
+          "id": "401873090",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "JAX",
+          "away": "TEN",
+          "homeScore": 37,
+          "awayScore": 20,
+          "winner": "JAX"
+        },
+        {
+          "id": "401873057",
+          "season": 2026,
+          "week": 10,
+          "postseason": false,
+          "date": "2026-11-15",
+          "home": "TEN",
+          "away": "JAX",
+          "homeScore": 23,
+          "awayScore": 40,
+          "winner": "JAX"
+        },
+        {
+          "id": "401772970",
+          "season": 2025,
+          "week": 18,
+          "postseason": false,
+          "date": "2026-01-04",
+          "home": "JAX",
+          "away": "TEN",
+          "homeScore": 41,
+          "awayScore": 7,
+          "winner": "JAX"
+        },
+        {
+          "id": "401772786",
+          "season": 2025,
+          "week": 13,
+          "postseason": false,
+          "date": "2025-11-30",
+          "home": "TEN",
+          "away": "JAX",
+          "homeScore": 3,
+          "awayScore": 25,
+          "winner": "JAX"
+        },
+        {
+          "id": "401671634",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-29",
+          "home": "JAX",
+          "away": "TEN",
+          "homeScore": 20,
+          "awayScore": 13,
+          "winner": "JAX"
+        },
+        {
+          "id": "401671821",
+          "season": 2024,
+          "week": 14,
+          "postseason": false,
+          "date": "2024-12-08",
+          "home": "TEN",
+          "away": "JAX",
+          "homeScore": 6,
+          "awayScore": 10,
+          "winner": "JAX"
+        },
+        {
+          "id": "401547652",
+          "season": 2023,
+          "week": 18,
+          "postseason": false,
+          "date": "2024-01-07",
+          "home": "TEN",
+          "away": "JAX",
+          "homeScore": 28,
+          "awayScore": 20,
+          "winner": "TEN"
+        },
+        {
+          "id": "401547541",
+          "season": 2023,
+          "week": 11,
+          "postseason": false,
+          "date": "2023-11-19",
+          "home": "JAX",
+          "away": "TEN",
+          "homeScore": 34,
+          "awayScore": 14,
+          "winner": "JAX"
+        }
+      ]
+    },
+    "GB|LAR": {
+      "teams": [
+        "GB",
+        "LAR"
+      ],
+      "games": [
+        {
+          "id": "401873079",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-26",
+          "home": "LAR",
+          "away": "GB",
+          "homeScore": 26,
+          "awayScore": 13,
+          "winner": "LAR"
+        },
+        {
+          "id": "401671679",
+          "season": 2024,
+          "week": 5,
+          "postseason": false,
+          "date": "2024-10-06",
+          "home": "LAR",
+          "away": "GB",
+          "homeScore": 19,
+          "awayScore": 24,
+          "winner": "GB"
+        },
+        {
+          "id": "401547519",
+          "season": 2023,
+          "week": 9,
+          "postseason": false,
+          "date": "2023-11-05",
+          "home": "GB",
+          "away": "LAR",
+          "homeScore": 20,
+          "awayScore": 3,
+          "winner": "GB"
+        },
+        {
+          "id": "401437916",
+          "season": 2022,
+          "week": 15,
+          "postseason": false,
+          "date": "2022-12-20",
+          "home": "GB",
+          "away": "LAR",
+          "homeScore": 24,
+          "awayScore": 12,
+          "winner": "GB"
+        },
+        {
+          "id": "401326505",
+          "season": 2021,
+          "week": 12,
+          "postseason": false,
+          "date": "2021-11-28",
+          "home": "GB",
+          "away": "LAR",
+          "homeScore": 36,
+          "awayScore": 28,
+          "winner": "GB"
+        },
+        {
+          "id": "401220398",
+          "season": 2020,
+          "week": 2,
+          "postseason": true,
+          "date": "2021-01-16",
+          "home": "GB",
+          "away": "LAR",
+          "homeScore": 32,
+          "awayScore": 18,
+          "winner": "GB"
+        }
+      ]
+    },
+    "CHI|DET": {
+      "teams": [
+        "CHI",
+        "DET"
+      ],
+      "games": [
+        {
+          "id": "401873081",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-26",
+          "home": "DET",
+          "away": "CHI",
+          "homeScore": 35,
+          "awayScore": 39,
+          "winner": "CHI"
+        },
+        {
+          "id": "401772965",
+          "season": 2025,
+          "week": 18,
+          "postseason": false,
+          "date": "2026-01-04",
+          "home": "CHI",
+          "away": "DET",
+          "homeScore": 16,
+          "awayScore": 19,
+          "winner": "DET"
+        },
+        {
+          "id": "401772835",
+          "season": 2025,
+          "week": 2,
+          "postseason": false,
+          "date": "2025-09-14",
+          "home": "DET",
+          "away": "CHI",
+          "homeScore": 52,
+          "awayScore": 21,
+          "winner": "DET"
+        },
+        {
+          "id": "401671868",
+          "season": 2024,
+          "week": 16,
+          "postseason": false,
+          "date": "2024-12-22",
+          "home": "CHI",
+          "away": "DET",
+          "homeScore": 17,
+          "awayScore": 34,
+          "winner": "DET"
+        },
+        {
+          "id": "401671492",
+          "season": 2024,
+          "week": 13,
+          "postseason": false,
+          "date": "2024-11-28",
+          "home": "DET",
+          "away": "CHI",
+          "homeScore": 23,
+          "awayScore": 20,
+          "winner": "DET"
+        },
+        {
+          "id": "401547586",
+          "season": 2023,
+          "week": 14,
+          "postseason": false,
+          "date": "2023-12-10",
+          "home": "CHI",
+          "away": "DET",
+          "homeScore": 28,
+          "awayScore": 13,
+          "winner": "CHI"
+        },
+        {
+          "id": "401547546",
+          "season": 2023,
+          "week": 11,
+          "postseason": false,
+          "date": "2023-11-19",
+          "home": "DET",
+          "away": "CHI",
+          "homeScore": 31,
+          "awayScore": 26,
+          "winner": "DET"
+        },
+        {
+          "id": "401437935",
+          "season": 2022,
+          "week": 17,
+          "postseason": false,
+          "date": "2023-01-01",
+          "home": "DET",
+          "away": "CHI",
+          "homeScore": 41,
+          "awayScore": 10,
+          "winner": "DET"
+        }
+      ]
+    },
+    "BUF|KC": {
+      "teams": [
+        "BUF",
+        "KC"
+      ],
+      "games": [
+        {
+          "id": "401873082",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-27",
+          "home": "BUF",
+          "away": "KC",
+          "homeScore": 13,
+          "awayScore": 10,
+          "winner": "BUF"
+        },
+        {
+          "id": "401772768",
+          "season": 2025,
+          "week": 9,
+          "postseason": false,
+          "date": "2025-11-02",
+          "home": "BUF",
+          "away": "KC",
+          "homeScore": 28,
+          "awayScore": 21,
+          "winner": "BUF"
+        },
+        {
+          "id": "401671887",
+          "season": 2024,
+          "week": 3,
+          "postseason": true,
+          "date": "2025-01-26",
+          "home": "KC",
+          "away": "BUF",
+          "homeScore": 32,
+          "awayScore": 29,
+          "winner": "KC"
+        },
+        {
+          "id": "401671665",
+          "season": 2024,
+          "week": 11,
+          "postseason": false,
+          "date": "2024-11-17",
+          "home": "BUF",
+          "away": "KC",
+          "homeScore": 30,
+          "awayScore": 21,
+          "winner": "BUF"
+        },
+        {
+          "id": "401547758",
+          "season": 2023,
+          "week": 2,
+          "postseason": true,
+          "date": "2024-01-21",
+          "home": "BUF",
+          "away": "KC",
+          "homeScore": 24,
+          "awayScore": 27,
+          "winner": "KC"
+        },
+        {
+          "id": "401547583",
+          "season": 2023,
+          "week": 14,
+          "postseason": false,
+          "date": "2023-12-10",
+          "home": "KC",
+          "away": "BUF",
+          "homeScore": 17,
+          "awayScore": 20,
+          "winner": "BUF"
+        },
+        {
+          "id": "401437788",
+          "season": 2022,
+          "week": 6,
+          "postseason": false,
+          "date": "2022-10-16",
+          "home": "KC",
+          "away": "BUF",
+          "homeScore": 20,
+          "awayScore": 24,
+          "winner": "BUF"
+        },
+        {
+          "id": "401326633",
+          "season": 2021,
+          "week": 2,
+          "postseason": true,
+          "date": "2022-01-23",
+          "home": "KC",
+          "away": "BUF",
+          "homeScore": 42,
+          "awayScore": 36,
+          "winner": "KC"
+        }
+      ]
+    },
+    "DEN|PIT": {
+      "teams": [
+        "DEN",
+        "PIT"
+      ],
+      "games": [
+        {
+          "id": "401873083",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-27",
+          "home": "PIT",
+          "away": "DEN",
+          "homeScore": 27,
+          "awayScore": 5,
+          "winner": "PIT"
+        },
+        {
+          "id": "401671668",
+          "season": 2024,
+          "week": 2,
+          "postseason": false,
+          "date": "2024-09-15",
+          "home": "DEN",
+          "away": "PIT",
+          "homeScore": 6,
+          "awayScore": 13,
+          "winner": "PIT"
+        },
+        {
+          "id": "401326401",
+          "season": 2021,
+          "week": 5,
+          "postseason": false,
+          "date": "2021-10-10",
+          "home": "PIT",
+          "away": "DEN",
+          "homeScore": 27,
+          "awayScore": 19,
+          "winner": "PIT"
+        },
+        {
+          "id": "401220177",
+          "season": 2020,
+          "week": 2,
+          "postseason": false,
+          "date": "2020-09-20",
+          "home": "PIT",
+          "away": "DEN",
+          "homeScore": 26,
+          "awayScore": 21,
+          "winner": "PIT"
+        }
+      ]
+    },
+    "CIN|NO": {
+      "teams": [
+        "CIN",
+        "NO"
+      ],
+      "games": [
+        {
+          "id": "401873087",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "CIN",
+          "away": "NO",
+          "homeScore": 19,
+          "awayScore": 9,
+          "winner": "CIN"
+        },
+        {
+          "id": "401437783",
+          "season": 2022,
+          "week": 6,
+          "postseason": false,
+          "date": "2022-10-16",
+          "home": "NO",
+          "away": "CIN",
+          "homeScore": 26,
+          "awayScore": 30,
+          "winner": "CIN"
+        }
+      ]
+    },
+    "IND|NYG": {
+      "teams": [
+        "IND",
+        "NYG"
+      ],
+      "games": [
+        {
+          "id": "401873088",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "IND",
+          "away": "NYG",
+          "homeScore": 30,
+          "awayScore": 34,
+          "winner": "NYG"
+        },
+        {
+          "id": "401671846",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-29",
+          "home": "NYG",
+          "away": "IND",
+          "homeScore": 45,
+          "awayScore": 33,
+          "winner": "NYG"
+        },
+        {
+          "id": "401437939",
+          "season": 2022,
+          "week": 17,
+          "postseason": false,
+          "date": "2023-01-01",
+          "home": "NYG",
+          "away": "IND",
+          "homeScore": 38,
+          "awayScore": 10,
+          "winner": "NYG"
+        }
+      ]
+    },
+    "ATL|MIN": {
+      "teams": [
+        "ATL",
+        "MIN"
+      ],
+      "games": [
+        {
+          "id": "401873084",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "MIN",
+          "away": "ATL",
+          "homeScore": 28,
+          "awayScore": 14,
+          "winner": "MIN"
+        },
+        {
+          "id": "401772919",
+          "season": 2025,
+          "week": 2,
+          "postseason": false,
+          "date": "2025-09-15",
+          "home": "MIN",
+          "away": "ATL",
+          "homeScore": 6,
+          "awayScore": 22,
+          "winner": "ATL"
+        },
+        {
+          "id": "401671648",
+          "season": 2024,
+          "week": 14,
+          "postseason": false,
+          "date": "2024-12-08",
+          "home": "MIN",
+          "away": "ATL",
+          "homeScore": 42,
+          "awayScore": 21,
+          "winner": "MIN"
+        },
+        {
+          "id": "401547518",
+          "season": 2023,
+          "week": 9,
+          "postseason": false,
+          "date": "2023-11-05",
+          "home": "ATL",
+          "away": "MIN",
+          "homeScore": 28,
+          "awayScore": 31,
+          "winner": "MIN"
+        },
+        {
+          "id": "401220301",
+          "season": 2020,
+          "week": 6,
+          "postseason": false,
+          "date": "2020-10-18",
+          "home": "MIN",
+          "away": "ATL",
+          "homeScore": 23,
+          "awayScore": 40,
+          "winner": "ATL"
+        }
+      ]
+    },
+    "BAL|HOU": {
+      "teams": [
+        "BAL",
+        "HOU"
+      ],
+      "games": [
+        {
+          "id": "401873085",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "HOU",
+          "away": "BAL",
+          "homeScore": 26,
+          "awayScore": 23,
+          "winner": "HOU"
+        },
+        {
+          "id": "401772743",
+          "season": 2025,
+          "week": 5,
+          "postseason": false,
+          "date": "2025-10-05",
+          "home": "BAL",
+          "away": "HOU",
+          "homeScore": 10,
+          "awayScore": 44,
+          "winner": "HOU"
+        },
+        {
+          "id": "401671800",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-25",
+          "home": "HOU",
+          "away": "BAL",
+          "homeScore": 2,
+          "awayScore": 31,
+          "winner": "BAL"
+        },
+        {
+          "id": "401547755",
+          "season": 2023,
+          "week": 2,
+          "postseason": true,
+          "date": "2024-01-20",
+          "home": "BAL",
+          "away": "HOU",
+          "homeScore": 34,
+          "awayScore": 10,
+          "winner": "BAL"
+        },
+        {
+          "id": "401547396",
+          "season": 2023,
+          "week": 1,
+          "postseason": false,
+          "date": "2023-09-10",
+          "home": "BAL",
+          "away": "HOU",
+          "homeScore": 25,
+          "awayScore": 9,
+          "winner": "BAL"
+        },
+        {
+          "id": "401220181",
+          "season": 2020,
+          "week": 2,
+          "postseason": false,
+          "date": "2020-09-20",
+          "home": "HOU",
+          "away": "BAL",
+          "homeScore": 16,
+          "awayScore": 33,
+          "winner": "BAL"
+        }
+      ]
+    },
+    "LAC|NE": {
+      "teams": [
+        "LAC",
+        "NE"
+      ],
+      "games": [
+        {
+          "id": "401873093",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "LAC",
+          "away": "NE",
+          "homeScore": 10,
+          "awayScore": 35,
+          "winner": "NE"
+        },
+        {
+          "id": "401772978",
+          "season": 2025,
+          "week": 1,
+          "postseason": true,
+          "date": "2026-01-12",
+          "home": "NE",
+          "away": "LAC",
+          "homeScore": 16,
+          "awayScore": 3,
+          "winner": "NE"
+        },
+        {
+          "id": "401671832",
+          "season": 2024,
+          "week": 17,
+          "postseason": false,
+          "date": "2024-12-28",
+          "home": "NE",
+          "away": "LAC",
+          "homeScore": 7,
+          "awayScore": 40,
+          "winner": "LAC"
+        },
+        {
+          "id": "401547567",
+          "season": 2023,
+          "week": 13,
+          "postseason": false,
+          "date": "2023-12-03",
+          "home": "NE",
+          "away": "LAC",
+          "homeScore": 0,
+          "awayScore": 6,
+          "winner": "LAC"
+        },
+        {
+          "id": "401326445",
+          "season": 2021,
+          "week": 8,
+          "postseason": false,
+          "date": "2021-10-31",
+          "home": "LAC",
+          "away": "NE",
+          "homeScore": 24,
+          "awayScore": 27,
+          "winner": "NE"
+        },
+        {
+          "id": "401220237",
+          "season": 2020,
+          "week": 13,
+          "postseason": false,
+          "date": "2020-12-06",
+          "home": "LAC",
+          "away": "NE",
+          "homeScore": 0,
+          "awayScore": 45,
+          "winner": "NE"
+        }
+      ]
+    },
+    "ARI|WAS": {
+      "teams": [
+        "ARI",
+        "WAS"
+      ],
+      "games": [
+        {
+          "id": "401873092",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-29",
+          "home": "ARI",
+          "away": "WAS",
+          "homeScore": 17,
+          "awayScore": 27,
+          "winner": "WAS"
+        },
+        {
+          "id": "401671755",
+          "season": 2024,
+          "week": 4,
+          "postseason": false,
+          "date": "2024-09-29",
+          "home": "ARI",
+          "away": "WAS",
+          "homeScore": 14,
+          "awayScore": 42,
+          "winner": "WAS"
+        },
+        {
+          "id": "401547406",
+          "season": 2023,
+          "week": 1,
+          "postseason": false,
+          "date": "2023-09-10",
+          "home": "WAS",
+          "away": "ARI",
+          "homeScore": 20,
+          "awayScore": 16,
+          "winner": "WAS"
+        },
+        {
+          "id": "401220340",
+          "season": 2020,
+          "week": 2,
+          "postseason": false,
+          "date": "2020-09-20",
+          "home": "ARI",
+          "away": "WAS",
+          "homeScore": 30,
+          "awayScore": 15,
+          "winner": "ARI"
+        }
+      ]
+    },
+    "CLE|LV": {
+      "teams": [
+        "CLE",
+        "LV"
+      ],
+      "games": [
+        {
+          "id": "401873086",
+          "season": 2026,
+          "week": 12,
+          "postseason": false,
+          "date": "2026-11-30",
+          "home": "CLE",
+          "away": "LV",
+          "homeScore": 13,
+          "awayScore": 16,
+          "winner": "LV"
+        },
+        {
+          "id": "401772784",
+          "season": 2025,
+          "week": 12,
+          "postseason": false,
+          "date": "2025-11-23",
+          "home": "LV",
+          "away": "CLE",
+          "homeScore": 10,
+          "awayScore": 24,
+          "winner": "CLE"
+        },
+        {
+          "id": "401671672",
+          "season": 2024,
+          "week": 4,
+          "postseason": false,
+          "date": "2024-09-29",
+          "home": "LV",
+          "away": "CLE",
+          "homeScore": 20,
+          "awayScore": 16,
+          "winner": "LV"
+        },
+        {
+          "id": "401326539",
+          "season": 2021,
+          "week": 15,
+          "postseason": false,
+          "date": "2021-12-20",
+          "home": "CLE",
+          "away": "LV",
+          "homeScore": 14,
+          "awayScore": 16,
+          "winner": "LV"
+        },
+        {
+          "id": "401220169",
+          "season": 2020,
+          "week": 8,
+          "postseason": false,
+          "date": "2020-11-01",
+          "home": "CLE",
+          "away": "LV",
+          "homeScore": 6,
+          "awayScore": 16,
+          "winner": "LV"
+        }
+      ]
+    },
+    "LAR|SF": {
+      "teams": [
+        "LAR",
+        "SF"
+      ],
+      "games": [
+        {
+          "id": "401872657",
+          "season": 2026,
+          "week": 1,
+          "postseason": false,
+          "date": "2026-09-11",
+          "home": "LAR",
+          "away": "SF",
+          "homeScore": 7,
+          "awayScore": 27,
+          "winner": "SF"
+        },
+        {
+          "id": "401772879",
+          "season": 2025,
+          "week": 10,
+          "postseason": false,
+          "date": "2025-11-09",
+          "home": "SF",
+          "away": "LAR",
+          "homeScore": 26,
+          "awayScore": 42,
+          "winner": "LAR"
+        },
+        {
+          "id": "401772939",
+          "season": 2025,
+          "week": 5,
+          "postseason": false,
+          "date": "2025-10-03",
+          "home": "LAR",
+          "away": "SF",
+          "homeScore": 23,
+          "awayScore": 26,
+          "winner": "SF"
+        },
+        {
+          "id": "401671818",
+          "season": 2024,
+          "week": 15,
+          "postseason": false,
+          "date": "2024-12-13",
+          "home": "SF",
+          "away": "LAR",
+          "homeScore": 6,
+          "awayScore": 12,
+          "winner": "LAR"
+        },
+        {
+          "id": "401671772",
+          "season": 2024,
+          "week": 3,
+          "postseason": false,
+          "date": "2024-09-22",
+          "home": "LAR",
+          "away": "SF",
+          "homeScore": 27,
+          "awayScore": 24,
+          "winner": "LAR"
+        },
+        {
+          "id": "401547651",
+          "season": 2023,
+          "week": 18,
+          "postseason": false,
+          "date": "2024-01-07",
+          "home": "SF",
+          "away": "LAR",
+          "homeScore": 20,
+          "awayScore": 21,
+          "winner": "LAR"
+        },
+        {
+          "id": "401547422",
+          "season": 2023,
+          "week": 2,
+          "postseason": false,
+          "date": "2023-09-17",
+          "home": "LAR",
+          "away": "SF",
+          "homeScore": 23,
+          "awayScore": 30,
+          "winner": "SF"
+        },
+        {
+          "id": "401437815",
+          "season": 2022,
+          "week": 8,
+          "postseason": false,
+          "date": "2022-10-30",
+          "home": "LAR",
+          "away": "SF",
+          "homeScore": 14,
+          "awayScore": 31,
+          "winner": "SF"
+        }
+      ]
+    },
+    "LAC|LV": {
+      "teams": [
+        "LAC",
+        "LV"
+      ],
+      "games": [
+        {
+          "id": "401872941",
+          "season": 2026,
+          "week": 2,
+          "postseason": false,
+          "date": "2026-09-20",
+          "home": "LAC",
+          "away": "LV",
+          "homeScore": 14,
+          "awayScore": 26,
+          "winner": "LV"
+        },
+        {
+          "id": "401772788",
+          "season": 2025,
+          "week": 13,
+          "postseason": false,
+          "date": "2025-11-30",
+          "home": "LAC",
+          "away": "LV",
+          "homeScore": 31,
+          "awayScore": 14,
+          "winner": "LAC"
+        },
+        {
+          "id": "401772811",
+          "season": 2025,
+          "week": 2,
+          "postseason": false,
+          "date": "2025-09-16",
+          "home": "LV",
+          "away": "LAC",
+          "homeScore": 9,
+          "awayScore": 20,
+          "winner": "LAC"
+        },
+        {
+          "id": "401671839",
+          "season": 2024,
+          "week": 18,
+          "postseason": false,
+          "date": "2025-01-05",
+          "home": "LV",
+          "away": "LAC",
+          "homeScore": 20,
+          "awayScore": 34,
+          "winner": "LAC"
+        },
+        {
+          "id": "401671659",
+          "season": 2024,
+          "week": 1,
+          "postseason": false,
+          "date": "2024-09-08",
+          "home": "LAC",
+          "away": "LV",
+          "homeScore": 22,
+          "awayScore": 10,
+          "winner": "LAC"
+        },
+        {
+          "id": "401547593",
+          "season": 2023,
+          "week": 15,
+          "postseason": false,
+          "date": "2023-12-15",
+          "home": "LV",
+          "away": "LAC",
+          "homeScore": 63,
+          "awayScore": 21,
+          "winner": "LV"
+        },
+        {
+          "id": "401547447",
+          "season": 2023,
+          "week": 4,
+          "postseason": false,
+          "date": "2023-10-01",
+          "home": "LAC",
+          "away": "LV",
+          "homeScore": 24,
+          "awayScore": 17,
+          "winner": "LAC"
+        },
+        {
+          "id": "401437885",
+          "season": 2022,
+          "week": 13,
+          "postseason": false,
+          "date": "2022-12-04",
+          "home": "LV",
+          "away": "LAC",
+          "homeScore": 27,
+          "awayScore": 20,
+          "winner": "LV"
+        }
+      ]
+    },
+    "CAR|NO": {
+      "teams": [
+        "CAR",
+        "NO"
+      ],
+      "games": [
+        {
+          "id": "401873055",
+          "season": 2026,
+          "week": 10,
+          "postseason": false,
+          "date": "2026-11-15",
+          "home": "NO",
+          "away": "CAR",
+          "homeScore": 17,
+          "awayScore": 20,
+          "winner": "CAR"
+        },
+        {
+          "id": "401772908",
+          "season": 2025,
+          "week": 15,
+          "postseason": false,
+          "date": "2025-12-14",
+          "home": "NO",
+          "away": "CAR",
+          "homeScore": 20,
+          "awayScore": 17,
+          "winner": "NO"
+        },
+        {
+          "id": "401772877",
+          "season": 2025,
+          "week": 10,
+          "postseason": false,
+          "date": "2025-11-09",
+          "home": "CAR",
+          "away": "NO",
+          "homeScore": 7,
+          "awayScore": 17,
+          "winner": "NO"
+        },
+        {
+          "id": "401671650",
+          "season": 2024,
+          "week": 9,
+          "postseason": false,
+          "date": "2024-11-03",
+          "home": "CAR",
+          "away": "NO",
+          "homeScore": 23,
+          "awayScore": 22,
+          "winner": "CAR"
+        },
+        {
+          "id": "401671734",
+          "season": 2024,
+          "week": 1,
+          "postseason": false,
+          "date": "2024-09-08",
+          "home": "NO",
+          "away": "CAR",
+          "homeScore": 47,
+          "awayScore": 10,
+          "winner": "NO"
+        },
+        {
+          "id": "401547587",
+          "season": 2023,
+          "week": 14,
+          "postseason": false,
+          "date": "2023-12-10",
+          "home": "NO",
+          "away": "CAR",
+          "homeScore": 28,
+          "awayScore": 6,
+          "winner": "NO"
+        },
+        {
+          "id": "401547425",
+          "season": 2023,
+          "week": 2,
+          "postseason": false,
+          "date": "2023-09-18",
+          "home": "CAR",
+          "away": "NO",
+          "homeScore": 17,
+          "awayScore": 20,
+          "winner": "NO"
+        },
+        {
+          "id": "401437956",
+          "season": 2022,
+          "week": 18,
+          "postseason": false,
+          "date": "2023-01-08",
+          "home": "NO",
+          "away": "CAR",
+          "homeScore": 7,
+          "awayScore": 10,
+          "winner": "CAR"
+        }
+      ]
+    },
+    "MIN|NE": {
+      "teams": [
+        "MIN",
+        "NE"
+      ],
+      "games": [
+        {
+          "id": "401873109",
+          "season": 2026,
+          "week": 14,
+          "postseason": false,
+          "date": "2026-12-11",
+          "home": "NE",
+          "away": "MIN",
+          "homeScore": 9,
+          "awayScore": 10,
+          "winner": "MIN"
+        },
+        {
+          "id": "401437859",
+          "season": 2022,
+          "week": 12,
+          "postseason": false,
+          "date": "2022-11-25",
+          "home": "MIN",
+          "away": "NE",
+          "homeScore": 33,
+          "awayScore": 26,
+          "winner": "MIN"
+        }
+      ]
+    },
+    "DEN|NYJ": {
+      "teams": [
+        "DEN",
+        "NYJ"
+      ],
+      "games": [
+        {
+          "id": "401772634",
+          "season": 2025,
+          "week": 6,
+          "postseason": false,
+          "date": "2025-10-12",
+          "home": "NYJ",
+          "away": "DEN",
+          "homeScore": 11,
+          "awayScore": 13,
+          "winner": "DEN"
+        },
+        {
+          "id": "401671622",
+          "season": 2024,
+          "week": 4,
+          "postseason": false,
+          "date": "2024-09-29",
+          "home": "NYJ",
+          "away": "DEN",
+          "homeScore": 9,
+          "awayScore": 10,
+          "winner": "DEN"
+        },
+        {
+          "id": "401547461",
+          "season": 2023,
+          "week": 5,
+          "postseason": false,
+          "date": "2023-10-08",
+          "home": "DEN",
+          "away": "NYJ",
+          "homeScore": 21,
+          "awayScore": 31,
+          "winner": "NYJ"
+        },
+        {
+          "id": "401437799",
+          "season": 2022,
+          "week": 7,
+          "postseason": false,
+          "date": "2022-10-23",
+          "home": "DEN",
+          "away": "NYJ",
+          "homeScore": 9,
+          "awayScore": 16,
+          "winner": "NYJ"
+        },
+        {
+          "id": "401326373",
+          "season": 2021,
+          "week": 3,
+          "postseason": false,
+          "date": "2021-09-26",
+          "home": "DEN",
+          "away": "NYJ",
+          "homeScore": 26,
+          "awayScore": 0,
+          "winner": "DEN"
+        },
+        {
+          "id": "401220141",
+          "season": 2020,
+          "week": 4,
+          "postseason": false,
+          "date": "2020-10-02",
+          "home": "NYJ",
+          "away": "DEN",
+          "homeScore": 28,
+          "awayScore": 37,
+          "winner": "DEN"
+        }
+      ]
+    },
+    "CIN|KC": {
+      "teams": [
+        "CIN",
+        "KC"
+      ],
+      "games": [
+        {
+          "id": "401671670",
+          "season": 2024,
+          "week": 2,
+          "postseason": false,
+          "date": "2024-09-15",
+          "home": "KC",
+          "away": "CIN",
+          "homeScore": 26,
+          "awayScore": 25,
+          "winner": "KC"
+        },
+        {
+          "id": "401547235",
+          "season": 2023,
+          "week": 17,
+          "postseason": false,
+          "date": "2023-12-31",
+          "home": "KC",
+          "away": "CIN",
+          "homeScore": 25,
+          "awayScore": 17,
+          "winner": "KC"
+        },
+        {
+          "id": "401438008",
+          "season": 2022,
+          "week": 3,
+          "postseason": true,
+          "date": "2023-01-29",
+          "home": "KC",
+          "away": "CIN",
+          "homeScore": 23,
+          "awayScore": 20,
+          "winner": "KC"
+        },
+        {
+          "id": "401437884",
+          "season": 2022,
+          "week": 13,
+          "postseason": false,
+          "date": "2022-12-04",
+          "home": "CIN",
+          "away": "KC",
+          "homeScore": 27,
+          "awayScore": 24,
+          "winner": "CIN"
+        },
+        {
+          "id": "401326635",
+          "season": 2021,
+          "week": 3,
+          "postseason": true,
+          "date": "2022-01-30",
+          "home": "KC",
+          "away": "CIN",
+          "homeScore": 24,
+          "awayScore": 27,
+          "winner": "CIN"
+        },
+        {
+          "id": "401326571",
+          "season": 2021,
+          "week": 17,
+          "postseason": false,
+          "date": "2022-01-02",
+          "home": "CIN",
+          "away": "KC",
+          "homeScore": 34,
+          "awayScore": 31,
+          "winner": "CIN"
+        }
+      ]
+    },
+    "NYG|SEA": {
+      "teams": [
+        "NYG",
+        "SEA"
+      ],
+      "games": [
+        {
+          "id": "401671680",
+          "season": 2024,
+          "week": 5,
+          "postseason": false,
+          "date": "2024-10-06",
+          "home": "SEA",
+          "away": "NYG",
+          "homeScore": 20,
+          "awayScore": 29,
+          "winner": "NYG"
+        },
+        {
+          "id": "401547456",
+          "season": 2023,
+          "week": 4,
+          "postseason": false,
+          "date": "2023-10-03",
+          "home": "NYG",
+          "away": "SEA",
+          "homeScore": 3,
+          "awayScore": 24,
+          "winner": "SEA"
+        },
+        {
+          "id": "401437816",
+          "season": 2022,
+          "week": 8,
+          "postseason": false,
+          "date": "2022-10-30",
+          "home": "SEA",
+          "away": "NYG",
+          "homeScore": 27,
+          "awayScore": 13,
+          "winner": "SEA"
+        },
+        {
+          "id": "401220364",
+          "season": 2020,
+          "week": 13,
+          "postseason": false,
+          "date": "2020-12-06",
+          "home": "SEA",
+          "away": "NYG",
+          "homeScore": 12,
+          "awayScore": 17,
+          "winner": "NYG"
+        }
+      ]
+    },
+    "BAL|TB": {
+      "teams": [
+        "BAL",
+        "TB"
+      ],
+      "games": [
+        {
+          "id": "401671695",
+          "season": 2024,
+          "week": 7,
+          "postseason": false,
+          "date": "2024-10-22",
+          "home": "TB",
+          "away": "BAL",
+          "homeScore": 31,
+          "awayScore": 41,
+          "winner": "BAL"
+        },
+        {
+          "id": "401437805",
+          "season": 2022,
+          "week": 8,
+          "postseason": false,
+          "date": "2022-10-28",
+          "home": "TB",
+          "away": "BAL",
+          "homeScore": 22,
+          "awayScore": 27,
+          "winner": "BAL"
+        }
+      ]
+    },
+    "DET|TEN": {
+      "teams": [
+        "DET",
+        "TEN"
+      ],
+      "games": [
+        {
+          "id": "401671720",
+          "season": 2024,
+          "week": 8,
+          "postseason": false,
+          "date": "2024-10-27",
+          "home": "DET",
+          "away": "TEN",
+          "homeScore": 52,
+          "awayScore": 14,
+          "winner": "DET"
+        },
+        {
+          "id": "401220208",
+          "season": 2020,
+          "week": 15,
+          "postseason": false,
+          "date": "2020-12-20",
+          "home": "TEN",
+          "away": "DET",
+          "homeScore": 46,
+          "awayScore": 25,
+          "winner": "TEN"
+        }
+      ]
+    },
+    "JAX|PIT": {
+      "teams": [
+        "JAX",
+        "PIT"
+      ],
+      "games": [
+        {
+          "id": "401547499",
+          "season": 2023,
+          "week": 8,
+          "postseason": false,
+          "date": "2023-10-29",
+          "home": "PIT",
+          "away": "JAX",
+          "homeScore": 10,
+          "awayScore": 20,
+          "winner": "JAX"
+        },
+        {
+          "id": "401220198",
+          "season": 2020,
+          "week": 11,
+          "postseason": false,
+          "date": "2020-11-22",
+          "home": "JAX",
+          "away": "PIT",
+          "homeScore": 3,
+          "awayScore": 27,
+          "winner": "PIT"
+        }
+      ]
+    },
+    "ATL|CLE": {
+      "teams": [
+        "ATL",
+        "CLE"
+      ],
+      "games": [
+        {
+          "id": "401437749",
+          "season": 2022,
+          "week": 4,
+          "postseason": false,
+          "date": "2022-10-02",
+          "home": "ATL",
+          "away": "CLE",
+          "homeScore": 23,
+          "awayScore": 20,
+          "winner": "ATL"
+        }
+      ]
+    },
+    "BUF|GB": {
+      "teams": [
+        "BUF",
+        "GB"
+      ],
+      "games": [
+        {
+          "id": "401437817",
+          "season": 2022,
+          "week": 8,
+          "postseason": false,
+          "date": "2022-10-31",
+          "home": "BUF",
+          "away": "GB",
+          "homeScore": 27,
+          "awayScore": 17,
+          "winner": "BUF"
+        }
+      ]
+    },
+    "IND|PHI": {
+      "teams": [
+        "IND",
+        "PHI"
+      ],
+      "games": [
+        {
+          "id": "401437849",
+          "season": 2022,
+          "week": 11,
+          "postseason": false,
+          "date": "2022-11-20",
+          "home": "IND",
+          "away": "PHI",
+          "homeScore": 16,
+          "awayScore": 17,
+          "winner": "PHI"
+        }
+      ]
+    },
+    "HOU|WAS": {
+      "teams": [
+        "HOU",
+        "WAS"
+      ],
+      "games": [
+        {
+          "id": "401437848",
+          "season": 2022,
+          "week": 11,
+          "postseason": false,
+          "date": "2022-11-20",
+          "home": "HOU",
+          "away": "WAS",
+          "homeScore": 10,
+          "awayScore": 23,
+          "winner": "WAS"
+        }
+      ]
+    },
+    "CHI|MIA": {
+      "teams": [
+        "CHI",
+        "MIA"
+      ],
+      "games": [
+        {
+          "id": "401437821",
+          "season": 2022,
+          "week": 9,
+          "postseason": false,
+          "date": "2022-11-06",
+          "home": "CHI",
+          "away": "MIA",
+          "homeScore": 32,
+          "awayScore": 35,
+          "winner": "MIA"
+        }
+      ]
+    }
+  }
+}

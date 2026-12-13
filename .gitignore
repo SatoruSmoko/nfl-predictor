@@ -1,0 +1,15 @@
+# Dependencies (none at runtime, but keep them out if that changes)
+node_modules/
+
+# Local environment overrides and secrets
+.env
+.env.*
+
+# Logs and editor/OS cruft
+*.log
+.DS_Store
+Thumbs.db
+
+# Data caches are committed on purpose: the deployed app starts with
+# the current slate, prop lines and player logs. Refreshes write here at
+# runtime and are ephemeral on free hosts.

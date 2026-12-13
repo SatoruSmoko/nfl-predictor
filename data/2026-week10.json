@@ -1,0 +1,99 @@
+{
+  "season": 2026,
+  "week": 10,
+  "source": "Consensus lines (CBS/VegasInsider/FanDuel, 14 Nov 2026); records as of 12 Nov 2026",
+  "tzNote": "tz = UTC offset of the team's home city in November (standard time). venueTz = UTC offset at the venue. Offset is positive east of UTC.",
+  "games": [
+    {
+      "date": "2026-11-15", "timeET": "09:30", "venue": "Allianz Arena, Munich", "neutral": true, "venueTz": 1,
+      "status": "final", "result": "DET 35-10", "note": "International Series; DET designated home",
+      "away": { "team": "New England Patriots", "abbr": "NE", "w": 5, "l": 4, "t": 0, "tz": -5 },
+      "home": { "team": "Detroit Lions", "abbr": "DET", "w": 6, "l": 2, "t": 0, "tz": -5 },
+      "line": { "spread": -2.5, "total": 49.5, "mlAway": 124, "mlHome": -148 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Mercedes-Benz Stadium", "neutral": false, "venueTz": -5,
+      "status": "scheduled",
+      "away": { "team": "Kansas City Chiefs", "abbr": "KC", "w": 6, "l": 2, "t": 0, "tz": -6 },
+      "home": { "team": "Atlanta Falcons", "abbr": "ATL", "w": 3, "l": 6, "t": 0, "tz": -5 },
+      "line": { "spread": 3.0, "total": 47.5, "mlAway": -185, "mlHome": 154 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "MetLife Stadium", "neutral": false, "venueTz": -5,
+      "status": "scheduled",
+      "away": { "team": "Buffalo Bills", "abbr": "BUF", "w": 7, "l": 1, "t": 0, "tz": -5 },
+      "home": { "team": "New York Jets", "abbr": "NYJ", "w": 2, "l": 7, "t": 0, "tz": -5 },
+      "line": { "spread": 7.5, "total": 50.5, "mlAway": -430, "mlHome": 335 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Caesars Superdome", "neutral": false, "venueTz": -6,
+      "status": "scheduled",
+      "away": { "team": "Carolina Panthers", "abbr": "CAR", "w": 3, "l": 5, "t": 0, "tz": -5 },
+      "home": { "team": "New Orleans Saints", "abbr": "NO", "w": 3, "l": 5, "t": 0, "tz": -6 },
+      "line": { "spread": -2.5, "total": 48.5, "mlAway": 115, "mlHome": -137 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Huntington Bank Field", "neutral": false, "venueTz": -5,
+      "status": "scheduled",
+      "away": { "team": "Houston Texans", "abbr": "HOU", "w": 3, "l": 5, "t": 0, "tz": -6 },
+      "home": { "team": "Cleveland Browns", "abbr": "CLE", "w": 5, "l": 4, "t": 0, "tz": -5 },
+      "line": { "spread": 4.5, "total": 40.5, "mlAway": -230, "mlHome": 190 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Lambeau Field", "neutral": false, "venueTz": -6,
+      "status": "scheduled",
+      "away": { "team": "Minnesota Vikings", "abbr": "MIN", "w": 6, "l": 2, "t": 0, "tz": -6 },
+      "home": { "team": "Green Bay Packers", "abbr": "GB", "w": 6, "l": 3, "t": 0, "tz": -6 },
+      "line": { "spread": -3.0, "total": 42.0, "mlAway": 130, "mlHome": -155 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Lucas Oil Stadium", "neutral": false, "venueTz": -5,
+      "status": "scheduled",
+      "away": { "team": "Miami Dolphins", "abbr": "MIA", "w": 1, "l": 7, "t": 0, "tz": -5 },
+      "home": { "team": "Indianapolis Colts", "abbr": "IND", "w": 2, "l": 7, "t": 0, "tz": -5 },
+      "line": { "spread": -4.0, "total": 37.5, "mlAway": 175, "mlHome": -210 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "13:00", "venue": "Nissan Stadium", "neutral": false, "venueTz": -6,
+      "status": "scheduled",
+      "away": { "team": "Jacksonville Jaguars", "abbr": "JAX", "w": 6, "l": 2, "t": 0, "tz": -5 },
+      "home": { "team": "Tennessee Titans", "abbr": "TEN", "w": 1, "l": 7, "t": 0, "tz": -6 },
+      "line": { "spread": 10.5, "total": 46.5, "mlAway": -650, "mlHome": 470 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "16:05", "venue": "State Farm Stadium", "neutral": false, "venueTz": -7,
+      "status": "scheduled",
+      "away": { "team": "Los Angeles Rams", "abbr": "LAR", "w": 5, "l": 4, "t": 0, "tz": -8 },
+      "home": { "team": "Arizona Cardinals", "abbr": "ARI", "w": 3, "l": 6, "t": 0, "tz": -7 },
+      "line": { "spread": 9.5, "total": 39.5, "mlAway": -500, "mlHome": 375 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "16:05", "venue": "Allegiant Stadium", "neutral": false, "venueTz": -8,
+      "status": "scheduled",
+      "away": { "team": "Seattle Seahawks", "abbr": "SEA", "w": 5, "l": 4, "t": 0, "tz": -8 },
+      "home": { "team": "Las Vegas Raiders", "abbr": "LV", "w": 4, "l": 5, "t": 0, "tz": -8 },
+      "line": { "spread": 6.5, "total": 40.5, "mlAway": -300, "mlHome": 240 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "16:25", "venue": "AT&T Stadium", "neutral": false, "venueTz": -6,
+      "status": "scheduled",
+      "away": { "team": "San Francisco 49ers", "abbr": "SF", "w": 7, "l": 1, "t": 0, "tz": -8 },
+      "home": { "team": "Dallas Cowboys", "abbr": "DAL", "w": 4, "l": 5, "t": 0, "tz": -6 },
+      "line": { "spread": 4.0, "total": 55.5, "mlAway": -210, "mlHome": 175 }
+    },
+    {
+      "date": "2026-11-15", "timeET": "20:20", "venue": "Paycor Stadium", "neutral": false, "venueTz": -5,
+      "status": "scheduled", "note": "Sunday Night Football",
+      "away": { "team": "Pittsburgh Steelers", "abbr": "PIT", "w": 6, "l": 2, "t": 0, "tz": -5 },
+      "home": { "team": "Cincinnati Bengals", "abbr": "CIN", "w": 6, "l": 2, "t": 0, "tz": -5 },
+      "line": { "spread": -3.5, "total": 49.5, "mlAway": 155, "mlHome": -185 }
+    },
+    {
+      "date": "2026-11-16", "timeET": "20:15", "venue": "M&T Bank Stadium", "neutral": false, "venueTz": -5,
+      "status": "scheduled", "note": "Monday Night Football",
+      "away": { "team": "Los Angeles Chargers", "abbr": "LAC", "w": 0, "l": 8, "t": 0, "tz": -8 },
+      "home": { "team": "Baltimore Ravens", "abbr": "BAL", "w": 4, "l": 5, "t": 0, "tz": -5 },
+      "line": { "spread": -4.5, "total": 38.5, "mlAway": 180, "mlHome": -225 }
+    }
+  ]
+}

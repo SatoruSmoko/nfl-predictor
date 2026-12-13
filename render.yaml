@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nfl-predictor
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_USERNAME
+        value: brad
+      # Set this in the Render dashboard when the Blueprint asks for it.
+      - key: APP_PASSWORD
+        sync: false
+      # Optional: server-side key for The Odds API ("Fetch book lines").
+      - key: ODDS_API_KEY
+        sync: false

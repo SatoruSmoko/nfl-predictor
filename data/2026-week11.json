@@ -1,0 +1,401 @@
+{
+    "season":  2026,
+    "week":  11,
+    "source":  "ESPN scoreboard + DraftKings closing lines, pulled 19 Nov 2026; records entering week 11",
+    "tzNote":  "tz = UTC offset of the team\u0027s home city in November (standard time). venueTz = UTC offset at the venue. Offset is positive east of UTC.",
+    "games":  [
+                  {
+                      "date":  "2026-11-19",
+                      "timeET":  "20:15",
+                      "venue":  "NRG Stadium",
+                      "neutral":  false,
+                      "venueTz":  -6,
+                      "status":  "scheduled",
+                      "note":  "Thursday Night Football",
+                      "away":  {
+                                   "team":  "Indianapolis Colts",
+                                   "abbr":  "IND",
+                                   "w":  3,
+                                   "l":  7,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Houston Texans",
+                                   "abbr":  "HOU",
+                                   "w":  3,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "line":  {
+                                   "spread":  -12.5,
+                                   "total":  44.5,
+                                   "mlAway":  498,
+                                   "mlHome":  -690
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Highmark Stadium",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Miami Dolphins",
+                                   "abbr":  "MIA",
+                                   "w":  1,
+                                   "l":  8,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Buffalo Bills",
+                                   "abbr":  "BUF",
+                                   "w":  8,
+                                   "l":  1,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  -16.5,
+                                   "total":  44.5,
+                                   "mlAway":  850,
+                                   "mlHome":  -1440
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Soldier Field",
+                      "neutral":  false,
+                      "venueTz":  -6,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "New Orleans Saints",
+                                   "abbr":  "NO",
+                                   "w":  3,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "home":  {
+                                   "team":  "Chicago Bears",
+                                   "abbr":  "CHI",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "line":  {
+                                   "spread":  -11.5,
+                                   "total":  48.5,
+                                   "mlAway":  469,
+                                   "mlHome":  -640
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "AT\u0026T Stadium",
+                      "neutral":  false,
+                      "venueTz":  -6,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Tennessee Titans",
+                                   "abbr":  "TEN",
+                                   "w":  1,
+                                   "l":  8,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "home":  {
+                                   "team":  "Dallas Cowboys",
+                                   "abbr":  "DAL",
+                                   "w":  4,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "line":  {
+                                   "spread":  -8.5,
+                                   "total":  55.5,
+                                   "mlAway":  308,
+                                   "mlHome":  -388
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Ford Field",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Tampa Bay Buccaneers",
+                                   "abbr":  "TB",
+                                   "w":  3,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Detroit Lions",
+                                   "abbr":  "DET",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  -6,
+                                   "total":  45.5,
+                                   "mlAway":  234,
+                                   "mlHome":  -287
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Arrowhead Stadium",
+                      "neutral":  false,
+                      "venueTz":  -6,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Arizona Cardinals",
+                                   "abbr":  "ARI",
+                                   "w":  3,
+                                   "l":  7,
+                                   "t":  0,
+                                   "tz":  -7
+                               },
+                      "home":  {
+                                   "team":  "Kansas City Chiefs",
+                                   "abbr":  "KC",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "line":  {
+                                   "spread":  -15.5,
+                                   "total":  40.5,
+                                   "mlAway":  840,
+                                   "mlHome":  -1420
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Lincoln Financial Field",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Pittsburgh Steelers",
+                                   "abbr":  "PIT",
+                                   "w":  6,
+                                   "l":  3,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Philadelphia Eagles",
+                                   "abbr":  "PHI",
+                                   "w":  2,
+                                   "l":  7,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  4.5,
+                                   "total":  37.5,
+                                   "mlAway":  -212,
+                                   "mlHome":  177
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "13:00",
+                      "venue":  "Bank of America Stadium",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Baltimore Ravens",
+                                   "abbr":  "BAL",
+                                   "w":  4,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Carolina Panthers",
+                                   "abbr":  "CAR",
+                                   "w":  4,
+                                   "l":  5,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  -3,
+                                   "total":  43.5,
+                                   "mlAway":  124,
+                                   "mlHome":  -147
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "16:05",
+                      "venue":  "SoFi Stadium",
+                      "neutral":  false,
+                      "venueTz":  -8,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "New York Jets",
+                                   "abbr":  "NYJ",
+                                   "w":  2,
+                                   "l":  8,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Los Angeles Chargers",
+                                   "abbr":  "LAC",
+                                   "w":  1,
+                                   "l":  8,
+                                   "t":  0,
+                                   "tz":  -8
+                               },
+                      "line":  {
+                                   "spread":  -3,
+                                   "total":  41.5,
+                                   "mlAway":  143,
+                                   "mlHome":  -170
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "16:25",
+                      "venue":  "Empower Field at Mile High",
+                      "neutral":  false,
+                      "venueTz":  -7,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Las Vegas Raiders",
+                                   "abbr":  "LV",
+                                   "w":  4,
+                                   "l":  6,
+                                   "t":  0,
+                                   "tz":  -8
+                               },
+                      "home":  {
+                                   "team":  "Denver Broncos",
+                                   "abbr":  "DEN",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -7
+                               },
+                      "line":  {
+                                   "spread":  -10,
+                                   "total":  40.5,
+                                   "mlAway":  427,
+                                   "mlHome":  -569
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "16:25",
+                      "venue":  "MetLife Stadium",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "away":  {
+                                   "team":  "Jacksonville Jaguars",
+                                   "abbr":  "JAX",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "New York Giants",
+                                   "abbr":  "NYG",
+                                   "w":  5,
+                                   "l":  3,
+                                   "t":  1,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  6,
+                                   "total":  46.5,
+                                   "mlAway":  -266,
+                                   "mlHome":  218
+                               }
+                  },
+                  {
+                      "date":  "2026-11-22",
+                      "timeET":  "20:20",
+                      "venue":  "Estadio Banorte, Mexico City",
+                      "neutral":  true,
+                      "venueTz":  -6,
+                      "status":  "scheduled",
+                      "note":  "Sunday Night Football",
+                      "away":  {
+                                   "team":  "Minnesota Vikings",
+                                   "abbr":  "MIN",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -6
+                               },
+                      "home":  {
+                                   "team":  "San Francisco 49ers",
+                                   "abbr":  "SF",
+                                   "w":  8,
+                                   "l":  1,
+                                   "t":  0,
+                                   "tz":  -8
+                               },
+                      "line":  {
+                                   "spread":  -3,
+                                   "total":  46.5,
+                                   "mlAway":  138,
+                                   "mlHome":  -163
+                               }
+                  },
+                  {
+                      "date":  "2026-11-23",
+                      "timeET":  "20:15",
+                      "venue":  "Northwest Stadium",
+                      "neutral":  false,
+                      "venueTz":  -5,
+                      "status":  "scheduled",
+                      "note":  "Monday Night Football",
+                      "away":  {
+                                   "team":  "Cincinnati Bengals",
+                                   "abbr":  "CIN",
+                                   "w":  7,
+                                   "l":  2,
+                                   "t":  0,
+                                   "tz":  -5
+                               },
+                      "home":  {
+                                   "team":  "Washington Commanders",
+                                   "abbr":  "WAS",
+                                   "w":  3,
+                                   "l":  5,
+                                   "t":  1,
+                                   "tz":  -5
+                               },
+                      "line":  {
+                                   "spread":  6,
+                                   "total":  54.5,
+                                   "mlAway":  -281,
+                                   "mlHome":  230
+                               }
+                  }
+              ]
+}

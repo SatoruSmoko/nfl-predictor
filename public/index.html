@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NFL Predictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b6b3a'/%3E%3Cellipse cx='50' cy='50' rx='20' ry='32' fill='%23fff' transform='rotate(-35 50 50)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="11" ry="18" fill="#fff" transform="rotate(-35 24 24)"/><path d="M18 19h12M17 24h14M18 29h12" stroke="#0b6b3a" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <h1>NFL Predictor</h1>
+          <p>Market-anchored picks + player props</p>
+        </div>
+      </div>
+
+      <div class="slate-picker">
+        <label for="slate">Slate</label>
+        <select id="slate" aria-label="Slate"></select>
+        <span id="slate-meta" class="muted"></span>
+      </div>
+
+      <div class="top-actions">
+        <span id="conn" class="conn" title="Server connection"><span class="dot"></span><span id="conn-text">Loading</span></span>
+        <button id="btn-refresh" class="btn ghost" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="picks" aria-selected="true">Picks</button>
+      <button role="tab" class="tab" data-tab="props" aria-selected="false">Player props <span id="prop-badge" class="tab-badge" hidden></span></button>
+      <button role="tab" class="tab" data-tab="tools" aria-selected="false">Tools &amp; data</button>
+    </nav>
+
+    <main>
+      <!-- ---------------------------------------------------------- picks -->
+      <section id="tab-picks" class="tab-panel">
+        <div class="toolbar">
+          <div class="seg" id="scope-seg" role="group" aria-label="Game scope">
+            <button type="button" data-scope="all" class="active">Whole slate</button>
+            <button type="button" data-scope="date">One date</button>
+          </div>
+          <label class="field inline">Date
+            <input type="date" id="pick-date" disabled>
+          </label>
+          <label class="check"><input type="checkbox" id="include-final"> Include final games</label>
+        </div>
+
+        <div id="pick-stats" class="stat-row"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Win probability board</h2>
+            <span id="pick-count" class="muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="pick-table">
+              <thead>
+                <tr>
+                  <th>Time</th><th>Matchup</th><th>Pick</th><th class="num">Win %</th>
+                  <th>Conf</th><th class="num">Proj score</th><th class="num">Margin</th>
+                  <th class="num">Total</th><th class="num">Edge</th><th>H2H5</th><th>Travel</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="pick-empty" class="empty" hidden></div>
+        </div>
+
+        <div class="card" id="notes-card">
+          <div class="card-head"><h2>Model notes</h2></div>
+          <ul id="notes" class="notes"></ul>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- props -->
+      <section id="tab-props" class="tab-panel" hidden>
+        <div class="toolbar wrap">
+          <label class="field">Per game
+            <input type="number" id="per-game" min="0" max="20" step="1" value="4">
+          </label>
+          <label class="field">Min |z|
+            <input type="number" id="min-z" min="0" max="5" step="0.05" value="0.45">
+          </label>
+          <label class="field">Min L5 hits
+            <select id="min-hits">
+              <option value="0">Any</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5/5</option>
+            </select>
+          </label>
+          <label class="field">Position
+            <select id="position">
+              <option value="">Any</option>
+              <option value="QB">QB</option>
+              <option value="RB">RB</option>
+              <option value="WR">WR</option>
+              <option value="TE">TE</option>
+            </select>
+          </label>
+          <label class="field">Sort
+            <select id="sort">
+              <option value="edge">Model edge</option>
+              <option value="streak">Hit streak first</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="streak-only"> Only 5/5</label>
+          <label class="check"><input type="checkbox" id="show-all"> All players</label>
+          <label class="field grow">Search
+            <input type="search" id="search" placeholder="Player, team, position, prop or game...">
+          </label>
+        </div>
+
+        <div id="prop-stats" class="stat-row"></div>
+
+        <div class="card streak-card">
+          <div class="card-head">
+            <h2>Last-5 hit board</h2>
+            <span id="streak-note" class="muted"></span>
+          </div>
+          <div id="streak-grid" class="streak-grid"></div>
+          <div id="streak-empty" class="empty" hidden>
+            No player log data yet. Open <b>Tools &amp; data</b> and refresh game logs.
+          </div>
+        </div>
+
+        <div class="card" id="top-position-card">
+          <div class="card-head">
+            <h2>Top 5 by position</h2>
+            <span id="position-note" class="muted"></span>
+          </div>
+          <div id="position-grid" class="position-grid"></div>
+          <div id="position-empty" class="empty" hidden>
+            No prop targets for these filters. Lower the z threshold or clear the position filter.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Prop targets</h2>
+            <span id="prop-count" class="muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="prop-table">
+              <thead>
+                <tr>
+                  <th>Game</th><th>Player</th><th>Pos</th><th>Prop</th>
+                  <th class="num">Proj</th><th class="num">Line</th><th title="book = real sportsbook line · est = role-baseline estimate">Src</th>
+                  <th>Play</th><th class="num">Edge</th><th class="num">z</th>
+                  <th>Conf</th><th>L5</th><th>Why</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="prop-empty" class="empty" hidden></div>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- tools -->
+      <section id="tab-tools" class="tab-panel" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Data status</h2></div>
+            <dl id="status-list" class="status-list"></dl>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Refresh</h2></div>
+            <p class="muted small">Refreshes write the same files the PowerShell CLI uses. Run one at a time.</p>
+            <div class="refresh-actions">
+              <button id="btn-logs" class="btn" type="button">
+                <span>Game logs (ESPN)</span><small>Last-5 history · ~1–3 min</small>
+              </button>
+              <button id="btn-h2h" class="btn" type="button">
+                <span>Head-to-head (ESPN)</span><small>Rebuild h2h.json · ~1–2 min</small>
+              </button>
+            </div>
+            <div class="key-box">
+              <label class="field">The Odds API key <span class="muted small">(optional)</span>
+                <input type="password" id="odds-key" placeholder="Paste a key to fetch real book lines">
+              </label>
+              <button id="btn-lines" class="btn" type="button">
+                <span>Fetch book lines</span><small>props-lines CSV · uses quota</small>
+              </button>
+              <p id="odds-hint" class="muted small"></p>
+            </div>
+            <div id="job-log" class="job-log" hidden></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>How the last-5 indicator works</h2></div>
+          <div class="prose">
+            <p>Every prop on the board is checked against the player's <b>last five game logs</b> (strictly before that slate game). The line is the same number you can bet now. A <b>5/5</b> means the stat cleared that line in all five games, on the side the model likes.</p>
+            <p><b>Over</b> needs the actual stat to be greater than the line. <b>Under</b> needs it to be lower. Pushes are losses for this count. If fewer than five games are available, the count shows the smaller sample (for example <b>3/3</b>) and is never treated as a streak.</p>
+            <p>Streaks are an <b>indicator, not a guarantee</b>: role, opponent, injuries and game script still matter. The model's edge (z) is the forecast; the L5 count is confirmation. When the two disagree, treat it as a warning rather than a reason to bet.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Deploy</h2></div>
+          <div class="prose">
+            <p>This app is a single Node process with no dependencies. Run <code>npm start</code> locally, or deploy the folder to Render, Railway, Fly.io, a VPS, or any host that runs Node 20+.</p>
+            <pre><code>PORT=3000 APP_PASSWORD=choose-one ODDS_API_KEY=optional npm start</code></pre>
+            <p>Set <code>APP_PASSWORD</code> before exposing it to the internet. Data lives in <code>data/</code>; use <code>DATA_DIR</code> to point at a persistent volume so refreshes survive redeploys.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Market-anchored model · probabilities are not betting advice</span>
+      <span id="footer-meta"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="overlay" class="overlay" hidden>
+    <div class="spinner"></div>
+    <p id="overlay-text">Working...</p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

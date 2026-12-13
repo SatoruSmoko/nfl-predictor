@@ -1,0 +1,459 @@
+{
+  "season": 2026,
+  "week": 14,
+  "source": "ESPN scoreboard + Draft Kings lines, pulled 2026-12-11; records entering week 14",
+  "tzNote": "tz = UTC offset of the team's home city in standard time. venueTz = UTC offset at the venue. Offset is positive east of UTC.",
+  "games": [
+    {
+      "date": "2026-12-10",
+      "timeET": "20:15",
+      "venue": "Gillette Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "final",
+      "away": {
+        "team": "Minnesota Vikings",
+        "abbr": "MIN",
+        "w": 10,
+        "l": 3,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "New England Patriots",
+        "abbr": "NE",
+        "w": 7,
+        "l": 6,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": 0,
+        "total": 44,
+        "mlAway": -110,
+        "mlHome": -110
+      },
+      "result": "MIN 10 - NE 9"
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Paycor Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Kansas City Chiefs",
+        "abbr": "KC",
+        "w": 9,
+        "l": 3,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "Cincinnati Bengals",
+        "abbr": "CIN",
+        "w": 8,
+        "l": 4,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": 2.5,
+        "total": 47.5,
+        "mlAway": -141,
+        "mlHome": 119
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Huntington Bank Field",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Atlanta Falcons",
+        "abbr": "ATL",
+        "w": 3,
+        "l": 9,
+        "t": 0,
+        "tz": -5
+      },
+      "home": {
+        "team": "Cleveland Browns",
+        "abbr": "CLE",
+        "w": 7,
+        "l": 5,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -3,
+        "total": 35.5,
+        "mlAway": 145,
+        "mlHome": -172
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Ford Field",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Tennessee Titans",
+        "abbr": "TEN",
+        "w": 2,
+        "l": 10,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "Detroit Lions",
+        "abbr": "DET",
+        "w": 9,
+        "l": 3,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -10,
+        "total": 53.5,
+        "mlAway": 443,
+        "mlHome": -595
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Hard Rock Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Chicago Bears",
+        "abbr": "CHI",
+        "w": 10,
+        "l": 2,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "Miami Dolphins",
+        "abbr": "MIA",
+        "w": 1,
+        "l": 11,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": 15.5,
+        "total": 40.5,
+        "mlAway": -1240,
+        "mlHome": 770
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "MetLife Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Denver Broncos",
+        "abbr": "DEN",
+        "w": 9,
+        "l": 3,
+        "t": 0,
+        "tz": -7
+      },
+      "home": {
+        "team": "New York Jets",
+        "abbr": "NYJ",
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": 3,
+        "total": 42.5,
+        "mlAway": -156,
+        "mlHome": 132
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Lincoln Financial Field",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Indianapolis Colts",
+        "abbr": "IND",
+        "w": 3,
+        "l": 9,
+        "t": 0,
+        "tz": -5
+      },
+      "home": {
+        "team": "Philadelphia Eagles",
+        "abbr": "PHI",
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -3,
+        "total": 42.5,
+        "mlAway": 131,
+        "mlHome": -155
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Northwest Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Houston Texans",
+        "abbr": "HOU",
+        "w": 5,
+        "l": 7,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "Washington Commanders",
+        "abbr": "WAS",
+        "w": 5,
+        "l": 6,
+        "t": 1,
+        "tz": -5
+      },
+      "line": {
+        "spread": 3,
+        "total": 45.5,
+        "mlAway": -158,
+        "mlHome": 134
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "Bank of America Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "New Orleans Saints",
+        "abbr": "NO",
+        "w": 3,
+        "l": 9,
+        "t": 0,
+        "tz": -6
+      },
+      "home": {
+        "team": "Carolina Panthers",
+        "abbr": "CAR",
+        "w": 6,
+        "l": 6,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -5.5,
+        "total": 45.5,
+        "mlAway": 204,
+        "mlHome": -246
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "13:00",
+      "venue": "M&T Bank Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Tampa Bay Buccaneers",
+        "abbr": "TB",
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "tz": -5
+      },
+      "home": {
+        "team": "Baltimore Ravens",
+        "abbr": "BAL",
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -2.5,
+        "total": 43.5,
+        "mlAway": 117,
+        "mlHome": -139
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "16:05",
+      "venue": "Allegiant Stadium",
+      "neutral": false,
+      "venueTz": -8,
+      "status": "scheduled",
+      "away": {
+        "team": "Los Angeles Chargers",
+        "abbr": "LAC",
+        "w": 1,
+        "l": 11,
+        "t": 0,
+        "tz": -8
+      },
+      "home": {
+        "team": "Las Vegas Raiders",
+        "abbr": "LV",
+        "w": 5,
+        "l": 7,
+        "t": 0,
+        "tz": -8
+      },
+      "line": {
+        "spread": -3,
+        "total": 43.5,
+        "mlAway": 144,
+        "mlHome": -171
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "16:25",
+      "venue": "Levi's Stadium",
+      "neutral": false,
+      "venueTz": -8,
+      "status": "scheduled",
+      "away": {
+        "team": "Los Angeles Rams",
+        "abbr": "LAR",
+        "w": 7,
+        "l": 5,
+        "t": 0,
+        "tz": -8
+      },
+      "home": {
+        "team": "San Francisco 49ers",
+        "abbr": "SF",
+        "w": 11,
+        "l": 1,
+        "t": 0,
+        "tz": -8
+      },
+      "line": {
+        "spread": -5.5,
+        "total": 46.5,
+        "mlAway": 216,
+        "mlHome": -262
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "16:25",
+      "venue": "Lumen Field",
+      "neutral": false,
+      "venueTz": -8,
+      "status": "scheduled",
+      "away": {
+        "team": "New York Giants",
+        "abbr": "NYG",
+        "w": 7,
+        "l": 4,
+        "t": 1,
+        "tz": -5
+      },
+      "home": {
+        "team": "Seattle Seahawks",
+        "abbr": "SEA",
+        "w": 7,
+        "l": 5,
+        "t": 0,
+        "tz": -8
+      },
+      "line": {
+        "spread": -9.5,
+        "total": 39.5,
+        "mlAway": 361,
+        "mlHome": -466
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "timeET": "20:20",
+      "venue": "Lambeau Field",
+      "neutral": false,
+      "venueTz": -6,
+      "status": "scheduled",
+      "away": {
+        "team": "Buffalo Bills",
+        "abbr": "BUF",
+        "w": 10,
+        "l": 2,
+        "t": 0,
+        "tz": -5
+      },
+      "home": {
+        "team": "Green Bay Packers",
+        "abbr": "GB",
+        "w": 7,
+        "l": 5,
+        "t": 0,
+        "tz": -6
+      },
+      "line": {
+        "spread": 2.5,
+        "total": 50.5,
+        "mlAway": -145,
+        "mlHome": 122
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "timeET": "20:15",
+      "venue": "EverBank Stadium",
+      "neutral": false,
+      "venueTz": -5,
+      "status": "scheduled",
+      "away": {
+        "team": "Pittsburgh Steelers",
+        "abbr": "PIT",
+        "w": 8,
+        "l": 4,
+        "t": 0,
+        "tz": -5
+      },
+      "home": {
+        "team": "Jacksonville Jaguars",
+        "abbr": "JAX",
+        "w": 8,
+        "l": 4,
+        "t": 0,
+        "tz": -5
+      },
+      "line": {
+        "spread": -6.5,
+        "total": 38.5,
+        "mlAway": 240,
+        "mlHome": -295
+      }
+    }
+  ]
+}
