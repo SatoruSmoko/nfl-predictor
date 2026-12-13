@@ -69,6 +69,23 @@ app read, and refuses to overwrite an existing file without `--force`.
 The app is a single Node 20+ process. Build the included Docker image or point a
 host at `node server.js`.
 
+#### Render (free plan)
+
+A live deployment runs at <https://nfl-predictor-pv5a.onrender.com> behind Basic
+auth. `render.yaml` describes it: `node server.js`, health check `/api/health`,
+free plan in Oregon, with `APP_USERNAME` set in the Blueprint and `APP_PASSWORD`
+entered in the Render dashboard.
+
+Free-plan behavior to expect:
+
+- The service sleeps after 15 minutes without traffic; the next request takes
+  about a minute to wake it.
+- The filesystem is reset on restart or sleep, so the slate, prop lines and logs
+  committed under `data\` come back unchanged. Refreshes made in the UI last only
+  until the next restart.
+- 750 free instance hours per workspace each month. Attach a paid disk on
+  `/app/data` (or set `DATA_DIR`) to keep refreshes across restarts.
+
 ```powershell
 docker build -t nfl-predictor .
 docker run --rm -p 3000:3000 `
