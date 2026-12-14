@@ -14,6 +14,7 @@ import { fetchLines } from "./lib/odds.js";
 import { buildH2H } from "./lib/h2h.js";
 import { refreshGameLines } from "./lib/game-lines.js";
 import { teamIndex } from "./lib/teams.js";
+import { gameLabel, gameStarted } from "./lib/schedule.js";
 
 const ROOT = path.resolve(fileURLToPath(new URL(".", import.meta.url)));
 const PUBLIC = path.join(ROOT, "public");
@@ -147,6 +148,9 @@ function buildDashboard(slate, query) {
   const showAll = bool(query.showAll) || bool(query.allRows);
   const sort = query.sort === "streak" ? "streak" : "edge";
   const position = positionParam(query);
+  const startedGames = new Set(
+    (slate.games || []).filter((g) => gameStarted(g)).map(gameLabel)
+  );
 
   const games = props.games.map((g) => {
     const picks = selectGameRows(g.rows, {
@@ -158,6 +162,8 @@ function buildDashboard(slate, query) {
       date: g.date,
       time: g.time,
       matchup: g.matchup,
+      status: g.status || "scheduled",
+      started: startedGames.has(g.matchup),
       total: g.total,
       margin: g.margin,
       lean: g.lean,
@@ -315,7 +321,8 @@ async function handleApi(req, res, url) {
         markets: body.markets,
         regions: body.regions || "us",
         bookmakers: body.bookmakers || "",
-        minBooks: num(body.minBooks, 1)
+        minBooks: num(body.minBooks, 1),
+        onlyGame: String(body.game || "").trim()
       });
       return json(res, 200, { ok: true, ...result });
     } finally {
@@ -389,7 +396,7 @@ const server = http.createServer(async (req, res) => {
     }
     return serveStatic(req, res, url);
   } catch (err) {
-    const status = /not found|invalid|no slate|no usage|no .* (file|found)|already kicked off|no upcoming/i.test(err.message) ? 400 : 500;
+    const status = /not found|invalid|no slate|no usage|no .* (file|found)|already kicked off|no upcoming|not on this slate/i.test(err.message) ? 400 : 500;
     if (!res.headersSent) return json(res, status, { error: err.message });
     res.end();
   }

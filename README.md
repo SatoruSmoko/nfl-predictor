@@ -124,6 +124,8 @@ games are never re-priced, and a props refresh only prices the games still to
 come. **Game lines (ESPN)** updates spreads/totals/moneylines without touching
 the player-prop CSV; if ESPN has no full odds for a game, its existing line is
 kept. **Player props** updates the prop lines without touching the slate lines.
+A single-game refresh from the props tab merges that game's rows into the CSV
+and leaves every other game's props alone.
 
 ### Last-5 hit indicator
 
@@ -162,6 +164,14 @@ The same search box matches teams as well as players: `Eagles`,
 `Philadelphia`, `PHI`, `Bills` or `Buffalo` all filter the target table and
 both boards to that team's players. Short terms match abbreviations exactly,
 so `PHI` shows Eagles players only and does not also pull in the Dolphins.
+
+### Game picker
+
+The **Game** picker in **Player props** scopes the target table, stats and both
+boards to one matchup. If that game has no prop rows yet, the empty state offers
+to fetch props for that game only; confirm the prompt and the app uses The Odds
+API for that matchup without replacing the other games in the CSV. Games whose
+kickoff has passed are marked **started** and cannot be fetched again.
 
 ### Web files
 

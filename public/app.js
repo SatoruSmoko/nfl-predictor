@@ -29,6 +29,7 @@ const state = {
     minZ: 0.45,
     minHits: 0,
     position: "",
+    game: "",
     streakOnly: false,
     showAll: false,
     sort: "edge",
@@ -250,13 +251,14 @@ function matchesSearch(r, term) {
     .some((token) => token === term);
 }
 
-// Position dropdown/search plus the free-text search, without the 400-row cap.
-// Used by both boards so a team search filters them the same way it filters
-// the target table.
+// Game dropdown plus the free-text search and position filter, without the
+// 400-row cap. Used by both boards so a game selection filters them the same
+// way it filters the target table.
 function searchFilteredRows(rows) {
   const f = state.filters;
+  let out = f.game ? rows.filter((r) => r.game === f.game) : rows;
   const activePos = f.position || positionFromSearch(f.search);
-  let out = activePos ? rows.filter((r) => r.pos === activePos) : rows;
+  if (activePos) out = out.filter((r) => r.pos === activePos);
   const search = f.search.trim().toLowerCase();
   if (search && !positionFromSearch(search)) {
     out = out.filter((r) => matchesSearch(r, search));
@@ -283,12 +285,14 @@ function visiblePropRows() {
   if (!d) return [];
   const f = state.filters;
   const search = f.search.trim().toLowerCase();
+  const inGame = (rows) => f.game ? rows.filter((r) => r.game === f.game) : rows;
 
   if (search) {
     const searchPos = positionFromSearch(search);
     let rows = searchPos
       ? allPropRows().filter((r) => r.pos === searchPos)
       : allPropRows().filter((r) => matchesSearch(r, search));
+    rows = inGame(rows);
     if (f.position) rows = rows.filter((r) => r.pos === f.position);
     if (f.minHits > 0) rows = rows.filter((r) => r.l5N >= 5 && r.l5Hits >= f.minHits);
     if (f.streakOnly) rows = rows.filter((r) => r.streak);
@@ -298,7 +302,7 @@ function visiblePropRows() {
     return rows.slice(0, 400);
   }
 
-  const picks = (d.props.games || []).flatMap((g) => g.picks || []);
+  const picks = inGame((d.props.games || []).flatMap((g) => g.picks || []));
   return f.position ? picks.filter((r) => r.pos === f.position) : picks;
 }
 
@@ -323,10 +327,14 @@ function renderProps() {
   const games = d.props.games || [];
   const rows = visiblePropRows();
   const search = f.search.trim();
+  const selectedGame = f.game ? games.find((g) => g.matchup === f.game) : null;
+  const selectedRows = selectedGame ? (selectedGame.rows || []) : [];
+  const selectedBook = selectedRows.filter((r) => r.src === "book");
+  const scopeLabel = selectedGame ? `${selectedGame.matchup} · ` : "";
 
-  $("#prop-count").textContent = search
+  $("#prop-count").textContent = scopeLabel + (search
     ? `${rows.length} match${rows.length === 1 ? "" : "es"} (all markets)`
-    : `${rows.length} ${f.position ? f.position + " " : ""}target${rows.length === 1 ? "" : "s"} · best market per player`;
+    : `${rows.length} ${f.position ? f.position + " " : ""}target${rows.length === 1 ? "" : "s"} · best market per player`);
 
   const s = d.props.summary || {};
   $("#prop-stats").innerHTML = [
@@ -345,10 +353,33 @@ function renderProps() {
   const tbody = $("#prop-table tbody");
   if (rows.length === 0) {
     tbody.innerHTML = "";
-    $("#prop-empty").hidden = false;
-    $("#prop-empty").textContent = (d.props.logs && d.props.logs.available)
-      ? "No props matched these filters. Lower the z threshold, clear the search, or turn off the streak filter."
-      : "No prop targets matched. Game logs are not loaded yet; the board still works, but L5 will show —.";
+    const empty = $("#prop-empty");
+    empty.hidden = false;
+    if (selectedGame && selectedRows.length === 0) {
+      if (selectedGame.started) {
+        empty.textContent = `${selectedGame.matchup} has already kicked off. Player props can no longer be fetched for it.`;
+      } else {
+        empty.innerHTML = `No player props are loaded for <b>${esc(selectedGame.matchup)}</b>.<br>` +
+          `<button id="btn-fetch-game" class="btn" type="button">Fetch this game's props</button>`;
+        $("#btn-fetch-game").addEventListener("click", () => fetchGameProps(selectedGame));
+      }
+    } else if (selectedGame && selectedBook.length === 0) {
+      if (selectedGame.started) {
+        empty.textContent = `${selectedGame.matchup} has already kicked off. Only estimated lines are available.`;
+      } else {
+        empty.innerHTML = `Only estimated lines are available for <b>${esc(selectedGame.matchup)}</b>.<br>` +
+          `<button id="btn-fetch-game" class="btn" type="button">Fetch this game's props</button>`;
+        $("#btn-fetch-game").addEventListener("click", () => fetchGameProps(selectedGame));
+      }
+    } else if (selectedGame) {
+      empty.textContent = (d.props.logs && d.props.logs.available)
+        ? `No ${selectedGame.matchup} props matched these filters. Lower the z threshold, clear the search, or turn off the streak filter.`
+        : `No ${selectedGame.matchup} props matched. Game logs are not loaded yet; the board still works, but L5 will show —.`;
+    } else {
+      empty.textContent = (d.props.logs && d.props.logs.available)
+        ? "No props matched these filters. Lower the z threshold, clear the search, or turn off the streak filter."
+        : "No prop targets matched. Game logs are not loaded yet; the board still works, but L5 will show —.";
+    }
   } else {
     $("#prop-empty").hidden = true;
     tbody.innerHTML = rows.map((r) => `<tr>
@@ -414,10 +445,12 @@ function renderStreakBoard() {
   }).slice(0, 12);
 
   const srcLabel = usingBook ? "real lines" : "est lines";
-  const posLabel = activePos ? `${activePos} · ` : "";
+  const scopeLabel = [f.game, activePos].filter(Boolean).join(" · ");
+  const scopePrefix = scopeLabel ? `${scopeLabel} · ` : "";
+  const scopeText = scopeLabel || "this slate";
   note.textContent = unique.length
-    ? `${posLabel}${unique.length} shown · ${hot.filter((r) => r.l5Hits === 5).length} at 5/5 · ${srcLabel} · click to filter`
-    : `no 4/5 or 5/5 ${activePos ? activePos + " " : ""}props for this slate`;
+    ? `${scopePrefix}${unique.length} shown · ${hot.filter((r) => r.l5Hits === 5).length} at 5/5 · ${srcLabel} · click to filter`
+    : `no 4/5 or 5/5 props for ${scopeText}`;
 
   if (!unique.length) {
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No prop has hit 4 or 5 of its last 5 games for this slate. The indicator is strict on purpose.</div>`;
@@ -590,16 +623,37 @@ function jobLog(text) {
   el.textContent = text;
 }
 
-async function runJob(kind) {
+async function fetchGameProps(game) {
+  if (!game || game.started) {
+    toast("This game has already kicked off; props cannot be fetched.", true);
+    return;
+  }
+  const key = $("#odds-key").value.trim();
+  const hasServerKey = Boolean(state.status && state.status.oddsKey);
+  if (!key && !hasServerKey) {
+    toast("Paste an Odds API key in Tools & data first.", true);
+    setTab("tools");
+    $("#odds-key").focus();
+    return;
+  }
+  const ok = window.confirm(
+    `Fetch player props for ${game.matchup} only?\n\nThis uses The Odds API quota for that one game.`
+  );
+  if (!ok) return;
+  await runJob("lines", { game: game.matchup });
+}
+
+async function runJob(kind, opts = {}) {
   const labels = {
     logs: "Refreshing game logs from ESPN...",
     h2h: "Rebuilding head-to-head cache from ESPN...",
     "game-lines": "Refreshing game lines from ESPN...",
     lines: "Fetching player prop lines from The Odds API..."
   };
+  if (kind === "lines" && opts.game) labels.lines = `Fetching props for ${opts.game}...`;
   overlay(labels[kind] || "Working...");
   try {
-    const body = { slate: state.slate };
+    const body = { slate: state.slate, ...opts };
     if (kind === "lines") {
       const key = $("#odds-key").value.trim();
       if (key) body.apiKey = key;
@@ -615,7 +669,8 @@ async function runJob(kind) {
     }
     if (kind === "lines") {
       const skipped = (res.skippedStarted || []).length;
-      msg = `${res.rows} prop line(s) from ${res.events} upcoming game(s)` +
+      const scope = res.game ? ` for ${res.game}` : "";
+      msg = `${res.rows} prop line(s)${scope} from ${res.events} upcoming game(s)` +
         (skipped ? ` · ${skipped} started game(s) skipped.` : ".");
     }
     if (kind === "game-lines") {
@@ -653,6 +708,26 @@ function setTab(tab) {
 
 // --------------------------------------------------------------- controls ---
 
+function syncGameOptions() {
+  const sel = $("#game");
+  if (!sel || !state.dashboard) return;
+  const games = state.dashboard.props.games || [];
+  const sig = games.map((g) =>
+    `${g.matchup}|${g.started ? 1 : 0}|${g.time || ""}`).join(";");
+  if (sel.dataset.sig !== sig) {
+    sel.innerHTML = `<option value="">All games</option>` + games.map((g) => {
+      const tag = g.started ? " · started" : (g.time ? ` · ${g.time}` : "");
+      return `<option value="${esc(g.matchup)}">${esc(g.matchup + tag)}</option>`;
+    }).join("");
+    sel.dataset.sig = sig;
+  }
+  if (state.filters.game && !games.some((g) => g.matchup === state.filters.game)) {
+    state.filters.game = "";
+    saveFilters();
+  }
+  sel.value = state.filters.game || "";
+}
+
 function syncControls() {
   const f = state.filters;
   $("#pick-date").value = f.date;
@@ -664,6 +739,7 @@ function syncControls() {
   $("#min-z").value = f.minZ;
   $("#min-hits").value = String(f.minHits);
   $("#position").value = f.position || "";
+  syncGameOptions();
   $("#sort").value = f.sort;
   $("#streak-only").checked = f.streakOnly;
   $("#show-all").checked = f.showAll;
@@ -682,6 +758,7 @@ function bindControls() {
   $("#slate").addEventListener("change", (e) => {
     state.slate = e.target.value;
     state.filters.scope = "all";
+    state.filters.game = "";
     localStorage.setItem(LS.slate, state.slate);
     loadStatus();
     reloadNow();
@@ -727,6 +804,11 @@ function bindControls() {
     saveFilters();
     renderProps();   // filter the table and boards immediately
     reloadSoon();    // refresh server-selected picks and summary counts
+  });
+  $("#game").addEventListener("change", (e) => {
+    state.filters.game = e.target.value || "";
+    saveFilters();
+    renderProps();   // game scope is applied client-side
   });
   $("#sort").addEventListener("change", (e) => {
     state.filters.sort = e.target.value;

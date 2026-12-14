@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { fetchLines } from "../lib/odds.js";
 import { refreshGameLines } from "../lib/game-lines.js";
+import { parseCsv } from "../lib/data.js";
 
 function slateGame({ date, time, away, home, spread = -3, total = 44 }) {
   return {
@@ -87,6 +88,102 @@ test("prop refresh refuses a slate whose games all kicked off", async () => {
   try {
     await assert.rejects(
       () => fetchLines({ slate, usage: { teams: {} }, apiKey: "test", now: NOW }),
+      /already kicked off/
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("single-game prop refresh replaces only that game's rows", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nfl-props-game-"));
+  const file = path.join(dir, "props-lines-2026-week14.csv");
+  fs.writeFileSync(file, [
+    "Player,Prop,Line,Books,Min,Max,Team,Market",
+    "Patrick Mahomes,Pass yds,260,2,259,261,KC,player_pass_yds",
+    "Old Charger,Rush yds,10,2,9.5,10.5,LAC,player_rush_yds"
+  ].join("\r\n") + "\r\n", "utf8");
+
+  const slate = {
+    season: 2026, week: 14,
+    games: [
+      slateGame({ date: "2026-12-13", time: "13:00", away: KC, home: CIN }),
+      slateGame({ date: "2026-12-13", time: "16:05", away: LAC, home: LV })
+    ]
+  };
+  const usage = {
+    teams: {
+      KC: [{ name: "Patrick Mahomes", role: "QB" }],
+      CIN: [{ name: "Joe Burrow", role: "QB" }],
+      LAC: [{ name: "Justin Herbert", role: "QB" }],
+      LV: [{ name: "Geno Smith", role: "QB" }]
+    }
+  };
+
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.includes("/events?")) {
+      return jsonResponse([
+        { id: "started", commence_time: "2026-12-13T18:00:00Z", away_team: KC.name, home_team: CIN.name },
+        { id: "upcoming", commence_time: "2026-12-13T21:05:00Z", away_team: LAC.name, home_team: LV.name }
+      ]);
+    }
+    if (u.includes("/events/upcoming/odds")) {
+      return jsonResponse({
+        bookmakers: [{
+          key: "draftkings",
+          markets: [{
+            key: "player_rush_yds",
+            outcomes: [{ description: "Justin Herbert", point: 24.5 }]
+          }]
+        }]
+      });
+    }
+    throw new Error(`unexpected request: ${u}`);
+  };
+
+  let result;
+  try {
+    result = await fetchLines({
+      slate, usage, apiKey: "test", now: NOW,
+      onlyGame: "LAC @ LV", markets: ["Rush yds"], outFile: file
+    });
+  } finally {
+    globalThis.fetch = original;
+  }
+
+  assert.equal(result.game, "LAC @ LV");
+  assert.equal(result.rows, 1);
+  assert.equal(result.events, 1);
+  assert.equal(calls.filter((u) => u.includes("/events/started/odds")).length, 0);
+
+  const rows = parseCsv(fs.readFileSync(file, "utf8"));
+  const header = rows[0].map((h) => h.toLowerCase());
+  const iTeam = header.indexOf("team");
+  const iPlayer = header.indexOf("player");
+  const names = rows.slice(1).map((r) => `${r[iTeam]}:${r[iPlayer]}`).sort();
+  assert.deepEqual(names, ["KC:Patrick Mahomes", "LAC:Justin Herbert"]);
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("single-game prop refresh refuses a game that already kicked off", async () => {
+  const slate = {
+    games: [slateGame({ date: "2026-12-13", time: "13:00", away: KC, home: CIN })]
+  };
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => { calls.push(String(url)); throw new Error("should not fetch"); };
+
+  try {
+    await assert.rejects(
+      () => fetchLines({
+        slate, usage: { teams: {} }, apiKey: "test", now: NOW, onlyGame: "KC @ CIN"
+      }),
       /already kicked off/
     );
   } finally {
