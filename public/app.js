@@ -347,7 +347,7 @@ function renderProps() {
     stat("Players matched", s.matchedPlayers || 0, `${s.propPlayers || 0} with props · ${s.rows || 0} rows`, "blue"),
     stat("Game logs", d.props.logs && d.props.logs.available ? d.props.logs.players : "none",
       d.props.logs && d.props.logs.available ? `season ${d.props.logs.season}` : "refresh in Tools"),
-    stat("Weather", wxOutdoor, `${wxGames} game(s) · Open-Meteo · model only`, "blue"),
+    stat("Weather", wxOutdoor, `${wxGames} game(s) · ${weatherSourceName(d.props.weather)} · model only`, "blue"),
     stat("Lines", d.props.lines ? d.props.lines.count : 0, d.props.lines ? d.props.lines.source : "")
   ].join("");
 
@@ -608,8 +608,8 @@ async function loadStatus() {
         ? `${s.logs.players} player(s) · ${s.logs.season} season · generated ${String(s.logs.generated || "").slice(0, 16).replace("T", " ")}`
         : "not loaded (run Game logs)"],
       ["Weather", s.weather && s.weather.available
-        ? `${s.weather.games} game(s) · ${s.weather.source} · ${String(s.weather.fetchedAt || "").slice(0, 16).replace("T", " ")} UTC`
-        : "loads automatically (Open-Meteo, no key)"],
+        ? `${s.weather.games} game(s) · ${weatherSourceName(s.weather.source)} · ${String(s.weather.fetchedAt || "").slice(0, 16).replace("T", " ")} UTC`
+        : "loads automatically (no key)"],
       ["Odds API key", s.oddsKey ? "configured on the server" : "not set (paste one below)"],
       ["Password", s.auth ? (s.authUser ? `on · user ${s.authUser}` : "on (any username)") : "off"]
     ];
@@ -691,7 +691,7 @@ async function runJob(kind, opts = {}) {
         (unpriced ? ` · ${unpriced} kept (no full odds)` : "") + ".";
     }
     if (kind === "weather") {
-      msg = `${res.games} game(s) · ${res.outdoor} outdoor · ${res.source}` +
+      msg = `${res.games} game(s) · ${res.outdoor} outdoor · ${weatherSourceName(res.source)}` +
         (res.fetchedAt ? ` · ${String(res.fetchedAt).slice(0, 16).replace("T", " ")} UTC` : "") + ".";
     }
     toast(msg);
@@ -721,6 +721,10 @@ function setTab(tab) {
 }
 
 // --------------------------------------------------------------- controls ---
+
+function weatherSourceName(source) {
+  return source === "nws" ? "NWS" : "Open-Meteo";
+}
 
 function weatherShort(w) {
   if (!w) return "";

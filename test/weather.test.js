@@ -105,6 +105,61 @@ test("loadWeather samples kickoff, neutralizes domes and caches the result", asy
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test("weather falls back to NWS when Open-Meteo rate-limits the host", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nfl-weather-nws-"));
+  const file = path.join(dir, "weather-test.json");
+  const slate = {
+    leaf: "2026-week99-test.json",
+    games: [slateGame({ date: "2026-12-13", time: "13:00", away: KC, home: CIN, venue: "Paycor Stadium" })]
+  };
+  const calls = [];
+  const fetchImpl = async (url) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.includes("open-meteo")) {
+      return { ok: false, status: 429, json: async () => ({}) };
+    }
+    if (u.includes("/points/")) {
+      return jsonResponse({
+        properties: { forecastHourly: "https://api.weather.gov/gridpoints/ILN/1,1/forecast/hourly" }
+      });
+    }
+    if (u.includes("/forecast/hourly")) {
+      return jsonResponse({
+        properties: {
+          periods: [{
+            startTime: "2026-12-13T13:00:00-05:00",
+            endTime: "2026-12-13T14:00:00-05:00",
+            temperature: 40,
+            temperatureUnit: "F",
+            windSpeed: "12 to 18 mph",
+            windGust: "28 mph",
+            probabilityOfPrecipitation: { value: 70 },
+            shortForecast: "Rain"
+          }]
+        }
+      });
+    }
+    throw new Error(`unexpected request: ${u}`);
+  };
+
+  const result = await loadWeather(slate, {
+    now: Date.parse("2026-12-10T12:00:00Z"), fetchImpl, cacheFile: file
+  });
+
+  assert.equal(result.source, "nws");
+  assert.match(result.fallbackReason, /429/);
+  const game = result.games["KC @ CIN"];
+  assert.equal(game.windMph, 18);
+  assert.equal(game.gustMph, 28);
+  assert.equal(game.precipProb, 70);
+  assert.ok(game.impact.pass < 1);
+  assert.ok(calls.some((u) => u.includes("open-meteo")));
+  assert.ok(calls.some((u) => u.includes("api.weather.gov/points")));
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("weather changes the model projection, not the line", () => {
   const predictions = {
     rows: [{

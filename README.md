@@ -189,6 +189,11 @@ small boost. Each affected game shows a badge (for example `22 mph` or `dome`)
 and the reason appears in the `why` column. The effect is deliberately modest:
 book totals and prop lines already price in the forecast.
 
+If Open-Meteo rate-limits the host, the app falls back to the National Weather
+Service (`api.weather.gov`, also free and keyless) for US venues. NWS only
+forecasts seven days out, so very early slates may have no weather until
+kickoff gets closer.
+
 ### Web files
 
 | File | Purpose |
