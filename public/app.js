@@ -327,6 +327,9 @@ function renderProps() {
   const games = d.props.games || [];
   const rows = visiblePropRows();
   const search = f.search.trim();
+  const weatherByGame = new Map(games.map((g) => [g.matchup, g.weather]));
+  const wxGames = games.filter((g) => g.weather).length;
+  const wxOutdoor = games.filter((g) => g.weather && !g.weather.indoor).length;
   const selectedGame = f.game ? games.find((g) => g.matchup === f.game) : null;
   const selectedRows = selectedGame ? (selectedGame.rows || []) : [];
   const selectedBook = selectedRows.filter((r) => r.src === "book");
@@ -344,6 +347,7 @@ function renderProps() {
     stat("Players matched", s.matchedPlayers || 0, `${s.propPlayers || 0} with props · ${s.rows || 0} rows`, "blue"),
     stat("Game logs", d.props.logs && d.props.logs.available ? d.props.logs.players : "none",
       d.props.logs && d.props.logs.available ? `season ${d.props.logs.season}` : "refresh in Tools"),
+    stat("Weather", wxOutdoor, `${wxGames} game(s) · Open-Meteo · model only`, "blue"),
     stat("Lines", d.props.lines ? d.props.lines.count : 0, d.props.lines ? d.props.lines.source : "")
   ].join("");
 
@@ -383,7 +387,7 @@ function renderProps() {
   } else {
     $("#prop-empty").hidden = true;
     tbody.innerHTML = rows.map((r) => `<tr>
-      <td class="dim nowrap">${esc(r.game)}</td>
+      <td class="dim nowrap">${esc(r.game)}${weatherBadge(r.weather || weatherByGame.get(r.game))}</td>
       <td class="strong nowrap">${esc(r.player)}</td>
       <td class="dim">${esc(r.pos)}</td>
       <td class="nowrap">${esc(r.prop)}</td>
@@ -414,6 +418,7 @@ function renderStreakBoard() {
   const activePos = f.position || positionFromSearch(f.search);
   const rows = searchFilteredRows(allPropRows());
   const logs = d.props.logs || {};
+  const weatherByGame = new Map((d.props.games || []).map((g) => [g.matchup, g.weather]));
 
   if (!logs.available) {
     grid.innerHTML = "";
@@ -460,11 +465,12 @@ function renderStreakBoard() {
   grid.innerHTML = unique.map((r) => {
     const warm = r.l5Hits < 5 ? " warm" : "";
     const values = (r.l5Values || []).slice(0, 5).join(" · ");
+    const wx = weatherShort(weatherByGame.get(r.game));
     return `<div class="streak-item${warm}" data-player="${esc(r.player)}" title="Filter to ${esc(r.player)}">
       <div class="top">
         <div>
           <div class="name">${esc(r.player)}</div>
-          <div class="meta">${esc(r.team)} · ${esc(r.pos)} · ${esc(r.game)}</div>
+          <div class="meta">${esc(r.team)} · ${esc(r.pos)} · ${esc(r.game)}${wx ? ` · ${esc(wx)}` : ""}</div>
         </div>
         <span class="badge-hot">${r.l5Hits}/5</span>
       </div>
@@ -601,6 +607,9 @@ async function loadStatus() {
       ["Game logs", s.logs.available
         ? `${s.logs.players} player(s) · ${s.logs.season} season · generated ${String(s.logs.generated || "").slice(0, 16).replace("T", " ")}`
         : "not loaded (run Game logs)"],
+      ["Weather", s.weather && s.weather.available
+        ? `${s.weather.games} game(s) · ${s.weather.source} · ${String(s.weather.fetchedAt || "").slice(0, 16).replace("T", " ")} UTC`
+        : "loads automatically (Open-Meteo, no key)"],
       ["Odds API key", s.oddsKey ? "configured on the server" : "not set (paste one below)"],
       ["Password", s.auth ? (s.authUser ? `on · user ${s.authUser}` : "on (any username)") : "off"]
     ];
@@ -648,6 +657,7 @@ async function runJob(kind, opts = {}) {
     logs: "Refreshing game logs from ESPN...",
     h2h: "Rebuilding head-to-head cache from ESPN...",
     "game-lines": "Refreshing game lines from ESPN...",
+    weather: "Fetching game-day weather from Open-Meteo...",
     lines: "Fetching player prop lines from The Odds API..."
   };
   if (kind === "lines" && opts.game) labels.lines = `Fetching props for ${opts.game}...`;
@@ -680,6 +690,10 @@ async function runJob(kind, opts = {}) {
         (skipped ? ` · ${skipped} started game(s) skipped` : "") +
         (unpriced ? ` · ${unpriced} kept (no full odds)` : "") + ".";
     }
+    if (kind === "weather") {
+      msg = `${res.games} game(s) · ${res.outdoor} outdoor · ${res.source}` +
+        (res.fetchedAt ? ` · ${String(res.fetchedAt).slice(0, 16).replace("T", " ")} UTC` : "") + ".";
+    }
     toast(msg);
     jobLog(JSON.stringify(res, null, 2));
 
@@ -708,15 +722,33 @@ function setTab(tab) {
 
 // --------------------------------------------------------------- controls ---
 
+function weatherShort(w) {
+  if (!w) return "";
+  if (w.indoor) return "dome";
+  return (w.impact && w.impact.short) || "";
+}
+
+function weatherBadge(w) {
+  const short = weatherShort(w);
+  if (!short || short === "dome") {
+    return w && w.indoor ? `<span class="wx wx-in" title="Indoor or roofed stadium">dome</span>` : "";
+  }
+  const severity = (w.impact && w.impact.severity) || "mild";
+  const cls = severity === "high" ? " wx-high" : severity === "moderate" ? " wx-mid" : "";
+  const title = (w.impact && w.impact.label) || short;
+  return `<span class="wx${cls}" title="${esc(title)}">${esc(short)}</span>`;
+}
+
 function syncGameOptions() {
   const sel = $("#game");
   if (!sel || !state.dashboard) return;
   const games = state.dashboard.props.games || [];
   const sig = games.map((g) =>
-    `${g.matchup}|${g.started ? 1 : 0}|${g.time || ""}`).join(";");
+    `${g.matchup}|${g.started ? 1 : 0}|${g.time || ""}|${weatherShort(g.weather)}`).join(";");
   if (sel.dataset.sig !== sig) {
     sel.innerHTML = `<option value="">All games</option>` + games.map((g) => {
-      const tag = g.started ? " · started" : (g.time ? ` · ${g.time}` : "");
+      const wx = weatherShort(g.weather);
+      const tag = g.started ? " · started" : `${g.time ? ` · ${g.time}` : ""}${wx ? ` · ${wx}` : ""}`;
       return `<option value="${esc(g.matchup)}">${esc(g.matchup + tag)}</option>`;
     }).join("");
     sel.dataset.sig = sig;
@@ -835,6 +867,7 @@ function bindControls() {
   $("#btn-logs").addEventListener("click", () => runJob("logs"));
   $("#btn-h2h").addEventListener("click", () => runJob("h2h"));
   $("#btn-game-lines").addEventListener("click", () => runJob("game-lines"));
+  $("#btn-weather").addEventListener("click", () => runJob("weather"));
   $("#btn-lines").addEventListener("click", () => runJob("lines"));
 }
 

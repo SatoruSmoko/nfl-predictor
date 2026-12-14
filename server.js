@@ -15,6 +15,7 @@ import { buildH2H } from "./lib/h2h.js";
 import { refreshGameLines } from "./lib/game-lines.js";
 import { teamIndex } from "./lib/teams.js";
 import { gameLabel, gameStarted } from "./lib/schedule.js";
+import { loadWeather, weatherInfo } from "./lib/weather.js";
 
 const ROOT = path.resolve(fileURLToPath(new URL(".", import.meta.url)));
 const PUBLIC = path.join(ROOT, "public");
@@ -124,12 +125,13 @@ function predictFor(slate, query) {
   return runPredictor(slate, h2h ? h2h.map : null, params);
 }
 
-function buildDashboard(slate, query) {
+async function buildDashboard(slate, query) {
   const scopeAll = query.all === undefined ? true : bool(query.all);
   const pred = predictFor(slate, { ...query, all: scopeAll ? "1" : "0" });
   const usage = loadUsage(slate.season);
   const lines = loadLines(slate.leaf);
   const logs = loadLogs(slate.season);
+  const weather = await loadWeather(slate);
 
   // Confidence labels use the model's default threshold (0.45), like the
   // desktop app; the UI's minZ only controls which rows are shown.
@@ -137,7 +139,8 @@ function buildDashboard(slate, query) {
     minZ: 0.45,
     usageName: usage.leaf,
     sourceLeaf: `nfl-predictions-${scopeAll ? "all" : pred.params.date}.csv`,
-    stamp: scopeAll ? "all" : pred.params.date
+    stamp: scopeAll ? "all" : pred.params.date,
+    weather: weather.games
   });
   annotateStreaks(props, logs, 5);
 
@@ -169,6 +172,7 @@ function buildDashboard(slate, query) {
       lean: g.lean,
       homeP: g.homeP,
       awayP: g.awayP,
+      weather: g.weather,
       rows: g.rows,
       picks,
       best,
@@ -212,6 +216,9 @@ function buildDashboard(slate, query) {
       missing: props.missing,
       usage: usage.leaf,
       lines: { source: lines.source, count: lines.count },
+      weather: weather.source || "open-meteo",
+      weatherFetchedAt: weather.fetchedAt || "",
+      weatherError: weather.error || "",
       logs: logs ? { available: true, generated: logs.generated, season: logs.season, players: loggedPlayers } : { available: false, players: 0 },
       summary: {
         games: props.games.length,
@@ -261,13 +268,14 @@ async function handleApi(req, res, url) {
         players: logs.players ? Object.keys(logs.players).length : 0,
         counts: logs.counts || null
       } : { available: false, players: 0 },
-      lines: { source: lines.source, count: lines.count }
+      lines: { source: lines.source, count: lines.count },
+      weather: slate ? weatherInfo(slate) : { available: false, games: 0 }
     });
   }
 
   if (p === "/api/dashboard") {
     const slate = resolveSlate(url.searchParams.get("slate"));
-    return json(res, 200, buildDashboard(slate, Object.fromEntries(url.searchParams.entries())));
+    return json(res, 200, await buildDashboard(slate, Object.fromEntries(url.searchParams.entries())));
   }
 
   if (p === "/api/predict") {
@@ -301,6 +309,26 @@ async function handleApi(req, res, url) {
         counts: result.counts,
         seconds: result.seconds,
         missing: result.missing.slice(0, 30)
+      });
+    } finally {
+      refreshing = null;
+    }
+  }
+
+  if (p === "/api/refresh/weather" && req.method === "POST") {
+    if (refreshing) return json(res, 409, { error: "Another refresh is already running." });
+    const body = await readBody(req);
+    const slate = resolveSlate(body.slate || url.searchParams.get("slate"));
+    refreshing = "weather";
+    try {
+      const result = await loadWeather(slate, { force: true });
+      if (result.error) return json(res, 502, { error: result.error });
+      return json(res, 200, {
+        ok: true,
+        source: result.source,
+        fetchedAt: result.fetchedAt,
+        games: Object.keys(result.games || {}).length,
+        outdoor: result.outdoor || 0
       });
     } finally {
       refreshing = null;

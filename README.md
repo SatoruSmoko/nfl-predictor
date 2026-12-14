@@ -117,9 +117,9 @@ On Render, Railway, Fly.io or a VPS:
 | `DATA_DIR` | `./data` | where slates, usage, lines and logs live |
 
 The **Tools & data** tab shows what is loaded and can refresh game logs,
-head-to-head results, game lines and player props. Refreshes write the same
-files the CLI uses, so the PowerShell commands and the web app stay
-interchangeable. Games whose kickoff has passed are skipped: live and final
+head-to-head results, game lines, game-day weather and player props. Refreshes
+write the same files the CLI uses, so the PowerShell commands and the web app
+stay interchangeable. Games whose kickoff has passed are skipped: live and final
 games are never re-priced, and a props refresh only prices the games still to
 come. **Game lines (ESPN)** updates spreads/totals/moneylines without touching
 the player-prop CSV; if ESPN has no full odds for a game, its existing line is
@@ -173,6 +173,22 @@ to fetch props for that game only; confirm the prompt and the app uses The Odds
 API for that matchup without replacing the other games in the CSV. Games whose
 kickoff has passed are marked **started** and cannot be fetched again.
 
+### Weather
+
+Outdoor games get a game-day forecast from [Open-Meteo](https://open-meteo.com),
+which is free and needs no API key. The first dashboard load for a slate fetches
+one hourly forecast for every outdoor venue, caches it in
+`data/weather-<slate>.json` for three hours, and the **Weather (Open-Meteo)**
+button refreshes it on demand. Domes and retractable roofs are treated as
+neutral because free sources do not say whether the roof is open.
+
+Weather only shades the **model's own projections**, never the book lines in
+`props-lines-*.csv`. Wind and gusts trim passing and receiving volume, rain and
+snow add a smaller hit, extreme cold is a minor drag, and the run game gets a
+small boost. Each affected game shows a badge (for example `22 mph` or `dome`)
+and the reason appears in the `why` column. The effect is deliberately modest:
+book totals and prop lines already price in the forecast.
+
 ### Web files
 
 | File | Purpose |
@@ -183,6 +199,7 @@ kickoff has passed are marked **started** and cannot be fetched again.
 | `lib/logs.js` | ESPN roster + game-log fetcher (writes `player-logs-<season>.json`) |
 | `lib/h2h.js` | ESPN scoreboard fetcher (writes `h2h.json`) |
 | `lib/odds.js` | The Odds API line fetcher (writes `props-lines-*.csv`) |
+| `lib/weather.js` | Open-Meteo game-day forecast + model weather factors |
 | `lib/espn.js` | shared ESPN scoreboard parsing (teams, kickoffs, odds) |
 | `lib/game-lines.js` | refreshes slate spreads/totals/moneylines from ESPN |
 | `lib/schedule.js` | kickoff/`gameStarted` helpers shared by every refresh |
@@ -194,9 +211,10 @@ kickoff has passed are marked **started** and cannot be fetched again.
 | `test/streaks.test.js` | L5 cutoff, direction, short-sample and filter tests |
 | `test/schedule.test.js` | kickoff conversion, started-game and team-search tests |
 | `test/refresh.test.js` | started-game guards for prop and game-line refreshes |
+| `test/weather.test.js` | Open-Meteo sampling, dome neutrality and model shading |
 
 ```powershell
-node --test   # model parity, last-5, kickoff and refresh tests
+node --test   # model parity, last-5, kickoff, weather and refresh tests
 ```
 
 ## Desktop app
@@ -377,7 +395,7 @@ yards/TD/INT and rush yards; RB rush yards, carries, receptions, receiving
 yards and TDs; WR/TE receptions, receiving yards and receiving TDs.
 
 The output is a game-script overlay, not a player projection model: it knows
-about totals, spreads and pace, not injuries, weather or coverage.
+about totals, spreads, pace and game-day weather, not injuries or coverage.
 
 ## How the number is made
 

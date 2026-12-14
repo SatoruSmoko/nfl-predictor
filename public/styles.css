@@ -208,6 +208,22 @@ input[type="number"] { width: 90px; }
 .empty .btn { margin-top: 12px; }
 #game { max-width: 230px; }
 
+.wx {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+.wx-mid { border-color: #7a5a1e; color: #f0c36a; }
+.wx-high { border-color: #7a2f2f; color: #ff9c9c; }
+.wx-in { opacity: 0.75; }
+
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .grid-2 .card { margin-bottom: 18px; }
 

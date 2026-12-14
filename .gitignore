@@ -13,3 +13,6 @@ Thumbs.db
 # Data caches are committed on purpose: the deployed app starts with
 # the current slate, prop lines and player logs. Refreshes write here at
 # runtime and are ephemeral on free hosts.
+
+# Runtime weather cache (forecasts change; the app fetches on demand)
+data/weather-*.json
