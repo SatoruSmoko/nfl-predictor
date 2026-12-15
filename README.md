@@ -131,9 +131,10 @@ On the picks board, each projected score also shows the scoring mix below it
 (for example `BUF: 3 TD · 1 FG`), so a 24-20 projection reads as three
 touchdowns and a field goal for one side and two touchdowns plus two field
 goals for the other. The mix uses league-average scoring rates (about 2.4
-touchdowns and 1.7 field goals per team per game), so a 15-point projection
-reads as a touchdown, two field goals and a safety rather than five field
-goals. Hovering a score spells the mix out in full words.
+touchdowns and 1.7 field goals per team per game) and never shows safeties.
+A few totals cannot be reached exactly with touchdowns and field goals, so
+those appear with a leading `≈` (for example `≈2 TD` for 15 points). Hovering
+a score spells the mix out in full words.
 
 ### Last-5 hit indicator
 
