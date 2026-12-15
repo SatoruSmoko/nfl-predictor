@@ -127,6 +127,11 @@ kept. **Player props** updates the prop lines without touching the slate lines.
 A single-game refresh from the props tab merges that game's rows into the CSV
 and leaves every other game's props alone.
 
+On the picks board, each projected score also shows the scoring mix below it
+(for example `BUF: 3 TD · 1 FG`), so a 24-20 projection reads as three
+touchdowns and a field goal for one side and two touchdowns plus two field
+goals for the other.
+
 ### Last-5 hit indicator
 
 Every prop row and the dedicated **Last-5 hit board** show how many of the
@@ -217,6 +222,7 @@ kickoff gets closer.
 | `test/schedule.test.js` | kickoff conversion, started-game and team-search tests |
 | `test/refresh.test.js` | started-game guards for prop and game-line refreshes |
 | `test/weather.test.js` | Open-Meteo sampling, dome neutrality and model shading |
+| `test/scoring.test.js` | projected-score touchdown/field-goal breakdown |
 
 ```powershell
 node --test   # model parity, last-5, kickoff, weather and refresh tests

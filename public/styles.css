@@ -208,6 +208,10 @@ input[type="number"] { width: 90px; }
 .empty .btn { margin-top: 12px; }
 #game { max-width: 230px; }
 
+.score-cell { line-height: 1.35; }
+.score-main { font-weight: 600; }
+.score-parts { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
 .wx {
   display: inline-block;
   margin-left: 6px;

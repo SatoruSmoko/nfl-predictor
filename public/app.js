@@ -195,7 +195,11 @@ function renderPicks() {
         <td class="strong">${esc(r.pick)}</td>
         <td class="num">${pct(r.winPct)}</td>
         <td>${confPill(r.conf)}</td>
-        <td class="num">${esc(r.score)}</td>
+        <td class="num score-cell" title="${esc(`${r.awayAbbr} ${r.projAway}: ${r.awayBreakdown} · ${r.homeAbbr} ${r.projHome}: ${r.homeBreakdown}`)}">
+          <div class="score-main">${esc(r.score)}</div>
+          <div class="score-parts">${esc(r.awayAbbr)}: ${esc(r.awayBreakdown)}</div>
+          <div class="score-parts">${esc(r.homeAbbr)}: ${esc(r.homeBreakdown)}</div>
+        </td>
         <td class="num">${esc(r.marginText)}</td>
         <td class="num">${one(r.expTotal)}</td>
         <td class="num ${Number(r.edge) >= 0 ? "side-over" : "side-under"}">${signed(r.edge)}</td>
