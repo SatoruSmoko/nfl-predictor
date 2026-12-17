@@ -442,41 +442,57 @@ function renderStreakBoard() {
     .filter((r) => r.l5N >= 5 && r.l5Hits >= 4)
     .sort((a, b) =>
       b.l5Hits - a.l5Hits ||
+      b.l5N - a.l5N ||
       Math.abs(b.zRaw) - Math.abs(a.zRaw));
 
-  // one row per player/prop/game, keep the strongest
+  // Strong hits come first, but the board never hides a game's best plays:
+  // when a game has no 4/5 or 5/5 prop, the top available edges still fill it.
   const seen = new Set();
-  const unique = hot.filter((r) => {
-    const k = `${r.game}|${r.player}|${r.prop}`;
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  }).slice(0, 12);
+  const unique = [];
+  const take = (list) => {
+    for (const r of list) {
+      if (unique.length >= 12) return;
+      const k = `${r.game}|${r.player}|${r.prop}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      unique.push(r);
+    }
+  };
+  take(hot);
+  const hotShown = unique.length;
+  take(pool.slice().sort((a, b) =>
+    b.l5Hits - a.l5Hits ||
+    b.l5N - a.l5N ||
+    Math.abs(b.zRaw) - Math.abs(a.zRaw)));
 
   const srcLabel = usingBook ? "real lines" : "est lines";
   const scopeLabel = [f.game, activePos].filter(Boolean).join(" · ");
   const scopePrefix = scopeLabel ? `${scopeLabel} · ` : "";
   const scopeText = scopeLabel || "this slate";
+  const fiveCount = unique.filter((r) => r.l5N >= 5 && r.l5Hits === 5).length;
+  const filled = unique.length > hotShown;
   note.textContent = unique.length
-    ? `${scopePrefix}${unique.length} shown · ${hot.filter((r) => r.l5Hits === 5).length} at 5/5 · ${srcLabel} · click to filter`
-    : `no 4/5 or 5/5 props for ${scopeText}`;
+    ? hotShown
+      ? `${scopePrefix}${unique.length} shown · ${fiveCount} at 5/5${filled ? " · rest best available" : ""} · ${srcLabel} · click to filter`
+      : `${scopePrefix}no 4/5+ hit · best available · ${srcLabel} · click to filter`
+    : `no props loaded for ${scopeText}`;
 
   if (!unique.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No prop has hit 4 or 5 of its last 5 games for this slate. The indicator is strict on purpose.</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No player props are loaded for this scope yet. Fetch lines in Tools &amp; data.</div>`;
     return;
   }
 
   grid.innerHTML = unique.map((r) => {
-    const warm = r.l5Hits < 5 ? " warm" : "";
+    const cls = r.l5Hits >= 5 ? "" : r.l5Hits >= 4 ? " warm" : " cold";
     const values = (r.l5Values || []).slice(0, 5).join(" · ");
     const wx = weatherShort(weatherByGame.get(r.game));
-    return `<div class="streak-item${warm}" data-player="${esc(r.player)}" title="Filter to ${esc(r.player)}">
+    return `<div class="streak-item${cls}" data-player="${esc(r.player)}" title="Filter to ${esc(r.player)}">
       <div class="top">
         <div>
           <div class="name">${esc(r.player)}</div>
           <div class="meta">${esc(r.team)} · ${esc(r.pos)} · ${esc(r.game)}${wx ? ` · ${esc(wx)}` : ""}</div>
         </div>
-        <span class="badge-hot">${r.l5Hits}/5</span>
+        <span class="badge-hot">${r.l5N ? `${r.l5Hits}/${r.l5N}` : "–"}</span>
       </div>
       <div class="line">
         <b class="${sideClass(r.side)}">${esc(r.side)}</b>

@@ -142,6 +142,9 @@ Every prop row and the dedicated **Last-5 hit board** show how many of the
 player's last five games cleared the current line on the side the model likes:
 
 - `5/5` means all five cleared it; `4/5`, `3/5` and so on are partial hits.
+- The **Last-5 hit board** lists 4/5 and 5/5 props first, then fills the
+  remaining cards with the best available plays, so a game with no strong hit
+  still shows its top edges instead of an empty board.
 - Only games **strictly before** the slate game's kickoff are counted, so a
   later result can never leak into an earlier pick.
 - **Over** needs the stat to be greater than the line; **Under** needs it to be
