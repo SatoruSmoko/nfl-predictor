@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "week": 15,
-  "source": "ESPN scoreboard + Draft Kings lines, pulled 2026-12-16; records entering week 15",
+  "source": "ESPN scoreboard + Draft Kings lines, pulled 2026-12-20; records entering week 15",
   "tzNote": "tz = UTC offset of the team's home city in standard time. venueTz = UTC offset at the venue. Offset is positive east of UTC.",
   "games": [
     {
@@ -10,11 +10,11 @@
       "venue": "SoFi Stadium",
       "neutral": false,
       "venueTz": -8,
-      "status": "scheduled",
+      "status": "final",
       "away": {
         "team": "San Francisco 49ers",
         "abbr": "SF",
-        "w": 12,
+        "w": 13,
         "l": 1,
         "t": 0,
         "tz": -8
@@ -23,7 +23,7 @@
         "team": "Los Angeles Chargers",
         "abbr": "LAC",
         "w": 2,
-        "l": 11,
+        "l": 12,
         "t": 0,
         "tz": -8
       },
@@ -32,7 +32,8 @@
         "total": 50.5,
         "mlAway": -591,
         "mlHome": 441
-      }
+      },
+      "result": "SF 31 - LAC 21"
     },
     {
       "date": "2026-12-19",
@@ -40,11 +41,11 @@
       "venue": "Lincoln Financial Field",
       "neutral": false,
       "venueTz": -5,
-      "status": "scheduled",
+      "status": "final",
       "away": {
         "team": "Seattle Seahawks",
         "abbr": "SEA",
-        "w": 8,
+        "w": 9,
         "l": 5,
         "t": 0,
         "tz": -8
@@ -53,7 +54,7 @@
         "team": "Philadelphia Eagles",
         "abbr": "PHI",
         "w": 4,
-        "l": 9,
+        "l": 10,
         "t": 0,
         "tz": -5
       },
@@ -62,7 +63,8 @@
         "total": 39.5,
         "mlAway": -650,
         "mlHome": 473
-      }
+      },
+      "result": "SEA 25 - PHI 17"
     },
     {
       "date": "2026-12-19",
@@ -70,19 +72,19 @@
       "venue": "Highmark Stadium",
       "neutral": false,
       "venueTz": -5,
-      "status": "scheduled",
+      "status": "final",
       "away": {
         "team": "Chicago Bears",
         "abbr": "CHI",
         "w": 11,
-        "l": 2,
+        "l": 3,
         "t": 0,
         "tz": -6
       },
       "home": {
         "team": "Buffalo Bills",
         "abbr": "BUF",
-        "w": 11,
+        "w": 12,
         "l": 2,
         "t": 0,
         "tz": -5
@@ -92,7 +94,8 @@
         "total": 56.5,
         "mlAway": 130,
         "mlHome": -154
-      }
+      },
+      "result": "CHI 28 - BUF 34"
     },
     {
       "date": "2026-12-20",
@@ -119,9 +122,9 @@
       },
       "line": {
         "spread": -13.5,
-        "total": 42.5,
-        "mlAway": 600,
-        "mlHome": -890
+        "total": 44.5,
+        "mlAway": 670,
+        "mlHome": -1020
       }
     },
     {
@@ -149,9 +152,9 @@
       },
       "line": {
         "spread": -1.5,
-        "total": 47.5,
-        "mlAway": -104,
-        "mlHome": -113
+        "total": 46.5,
+        "mlAway": 106,
+        "mlHome": -125
       }
     },
     {
@@ -178,10 +181,10 @@
         "tz": -5
       },
       "line": {
-        "spread": -3,
-        "total": 41.5,
-        "mlAway": 127,
-        "mlHome": -150
+        "spread": -2.5,
+        "total": 40.5,
+        "mlAway": 121,
+        "mlHome": -143
       }
     },
     {
@@ -210,8 +213,8 @@
       "line": {
         "spread": -2.5,
         "total": 39.5,
-        "mlAway": 116,
-        "mlHome": -138
+        "mlAway": 121,
+        "mlHome": -143
       }
     },
     {
@@ -239,9 +242,9 @@
       },
       "line": {
         "spread": -6.5,
-        "total": 42.5,
-        "mlAway": 259,
-        "mlHome": -320
+        "total": 43.5,
+        "mlAway": 268,
+        "mlHome": -332
       }
     },
     {
@@ -269,9 +272,9 @@
       },
       "line": {
         "spread": -5.5,
-        "total": 41.5,
-        "mlAway": 204,
-        "mlHome": -247
+        "total": 43.5,
+        "mlAway": 234,
+        "mlHome": -287
       }
     },
     {
@@ -298,10 +301,10 @@
         "tz": -5
       },
       "line": {
-        "spread": 3.5,
-        "total": 55.5,
-        "mlAway": -198,
-        "mlHome": 166
+        "spread": 3,
+        "total": 56.5,
+        "mlAway": -172,
+        "mlHome": 145
       }
     },
     {
@@ -328,10 +331,10 @@
         "tz": -6
       },
       "line": {
-        "spread": -3.5,
-        "total": 42.5,
-        "mlAway": 145,
-        "mlHome": -172
+        "spread": -4.5,
+        "total": 40.5,
+        "mlAway": 170,
+        "mlHome": -204
       }
     },
     {
@@ -359,9 +362,9 @@
       },
       "line": {
         "spread": 4.5,
-        "total": 43.5,
-        "mlAway": -222,
-        "mlHome": 185
+        "total": 42.5,
+        "mlAway": -219,
+        "mlHome": 183
       }
     },
     {
@@ -388,10 +391,10 @@
         "tz": -8
       },
       "line": {
-        "spread": 7,
-        "total": 45.5,
-        "mlAway": -323,
-        "mlHome": 261
+        "spread": 6.5,
+        "total": 44.5,
+        "mlAway": -294,
+        "mlHome": 240
       }
     },
     {
@@ -420,8 +423,8 @@
       "line": {
         "spread": -3.5,
         "total": 51.5,
-        "mlAway": 154,
-        "mlHome": -183
+        "mlAway": 180,
+        "mlHome": -217
       }
     },
     {
@@ -448,10 +451,10 @@
         "tz": -6
       },
       "line": {
-        "spread": -4.5,
+        "spread": -3.5,
         "total": 45.5,
-        "mlAway": 172,
-        "mlHome": -206
+        "mlAway": 153,
+        "mlHome": -182
       }
     },
     {
@@ -479,9 +482,9 @@
       },
       "line": {
         "spread": -10.5,
-        "total": 37.5,
-        "mlAway": 432,
-        "mlHome": -577
+        "total": 36.5,
+        "mlAway": 437,
+        "mlHome": -584
       }
     }
   ]
