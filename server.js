@@ -6,10 +6,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   DATA_DIR, listSlates, defaultSlate, loadSlate, loadUsage, loadH2H,
-  loadLines, loadLogs
+  loadLines, loadLogs, loadTeamForm
 } from "./lib/data.js";
 import { runPredictor, runProps, annotateStreaks, selectGameRows, VOL } from "./lib/model.js";
 import { buildLogs } from "./lib/logs.js";
+import { buildTeamForm } from "./lib/team-form.js";
 import { fetchLines } from "./lib/odds.js";
 import { buildH2H } from "./lib/h2h.js";
 import { refreshGameLines } from "./lib/game-lines.js";
@@ -113,6 +114,7 @@ function resolveSlate(leaf) {
 
 function predictFor(slate, query) {
   const h2h = loadH2H();
+  const teamForm = loadTeamForm(slate.season);
   const all = query.all === undefined ? true : bool(query.all);
   const date = query.date || new Date().toISOString().slice(0, 10);
   const params = {
@@ -127,9 +129,12 @@ function predictFor(slate, query) {
     sigma: num(query.sigma, 13.5),
     hfa: num(query.hfa, 1.5),
     formScale: num(query.formScale, 9.0),
+    momScale: num(query.momScale, 0.5),
+    momCap: num(query.momCap, 6.0),
+    momCount: Math.max(1, Math.min(10, num(query.momCount, 5))),
     noTz: bool(query.noTz)
   };
-  return runPredictor(slate, h2h ? h2h.map : null, params);
+  return runPredictor(slate, h2h ? h2h.map : null, params, teamForm);
 }
 
 async function buildDashboard(slate, query) {
@@ -215,7 +220,8 @@ async function buildDashboard(slate, query) {
     params: {
       perGame, minZ, minHits, streakOnly, showAll, sort, position, prop,
       wml: pred.normalizedWml, wspread: pred.normalizedWspread, wform: pred.normalizedWform,
-      sigma: pred.params.sigma, hfa: pred.params.hfa
+      sigma: pred.params.sigma, hfa: pred.params.hfa,
+      momScale: pred.params.momScale, momCap: pred.params.momCap, momCount: pred.params.momCount
     },
     predictions: {
       rows: pred.rows,
@@ -270,6 +276,7 @@ async function handleApi(req, res, url) {
     try { slate = resolveSlate(url.searchParams.get("slate")); } catch { /* ignore */ }
     const logs = slate ? loadLogs(slate.season) : null;
     const lines = slate ? loadLines(slate.leaf) : { count: 0, source: "role baseline" };
+    const form = slate ? loadTeamForm(slate.season) : null;
     return json(res, 200, {
       dataDir: DATA_DIR,
       oddsKey: Boolean(ODDS_KEY),
@@ -281,6 +288,11 @@ async function handleApi(req, res, url) {
         players: logs.players ? Object.keys(logs.players).length : 0,
         counts: logs.counts || null
       } : { available: false, players: 0 },
+      form: form ? {
+        available: true, generated: form.generated, season: form.season,
+        teams: form.teams ? Object.keys(form.teams).length : 0,
+        games: form.counts ? form.counts.games : 0
+      } : { available: false, teams: 0, games: 0 },
       lines: { source: lines.source, count: lines.count },
       weather: slate ? weatherInfo(slate) : { available: false, games: 0 }
     });
@@ -301,7 +313,8 @@ async function handleApi(req, res, url) {
       finals: pred.finals,
       params: {
         wml: pred.normalizedWml, wspread: pred.normalizedWspread, wform: pred.normalizedWform,
-        sigma: pred.params.sigma, hfa: pred.params.hfa
+        sigma: pred.params.sigma, hfa: pred.params.hfa,
+        momScale: pred.params.momScale, momCap: pred.params.momCap, momCount: pred.params.momCount
       }
     });
   }
@@ -323,6 +336,20 @@ async function handleApi(req, res, url) {
         seconds: result.seconds,
         missing: result.missing.slice(0, 30)
       });
+    } finally {
+      refreshing = null;
+    }
+  }
+
+  if (p === "/api/refresh/team-form" && req.method === "POST") {
+    if (refreshing) return json(res, 409, { error: "Another refresh is already running." });
+    const body = await readBody(req);
+    const slate = resolveSlate(body.slate || url.searchParams.get("slate"));
+    const season = num(body.season, slate.season);
+    refreshing = "team-form";
+    try {
+      const result = await buildTeamForm({ slate, season });
+      return json(res, 200, { ok: true, ...result });
     } finally {
       refreshing = null;
     }

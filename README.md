@@ -38,6 +38,7 @@ adds a **last-5-games hit indicator** to every prop (see below).
 ```powershell
 cd O:\Ai\nfl-predictor
 node scripts\fetch-logs.js --season 2026   # one-time: cache ESPN game logs
+node scripts\fetch-team-form.js --season 2026  # last-5 team results (momentum)
 node server.js                             # or: npm start
 ```
 
@@ -223,6 +224,7 @@ kickoff gets closer.
 | `lib/data.js` | slate/usage/lines/h2h/log loading and CSV parsing |
 | `lib/logs.js` | ESPN roster + game-log fetcher (writes `player-logs-<season>.json`) |
 | `lib/h2h.js` | ESPN scoreboard fetcher (writes `h2h.json`) |
+| `lib/team-form.js` | ESPN team-schedule fetcher + last-5 momentum (`team-form-<season>.json`) |
 | `lib/odds.js` | The Odds API line fetcher (writes `props-lines-*.csv`) |
 | `lib/weather.js` | Open-Meteo game-day forecast + model weather factors |
 | `lib/espn.js` | shared ESPN scoreboard parsing (teams, kickoffs, odds) |
@@ -231,9 +233,11 @@ kickoff gets closer.
 | `lib/teams.js` | team name/city/nickname index used by the team search |
 | `public/` | responsive dashboard (no framework, no build step) |
 | `scripts/fetch-logs.js` | CLI wrapper for the game-log refresh |
+| `scripts/fetch-team-form.js` | CLI wrapper for the team last-5 form refresh |
 | `scripts/build-slate.js` | builds a weekly slate from ESPN's scoreboard + odds |
 | `test/parity.test.js` | diffs the Node model against `results\*.csv` |
 | `test/streaks.test.js` | L5 cutoff, direction, short-sample and filter tests |
+| `test/team-form.test.js` | team momentum cutoff, model effect and ESPN schedule parsing |
 | `test/schedule.test.js` | kickoff conversion, started-game and team-search tests |
 | `test/refresh.test.js` | started-game guards for prop and game-line refreshes |
 | `test/weather.test.js` | Open-Meteo sampling, dome neutrality and model shading |
@@ -431,7 +435,7 @@ Each game gets three independent estimates of the home team's win probability:
 |---|---|---|
 | Moneyline | 0.45 | American odds → implied probability → de-vigged (book margin removed proportionally) |
 | Spread | 0.35 | Expected margin (`-spread`) → normal CDF with σ = 13.5 points |
-| Form | 0.20 | Season W‑L shrunk toward .500 (4-game prior) → log-odds gap → points (`FormScale` 9.0/unit) + 1.5 pt home field |
+| Form | 0.20 | Season W‑L shrunk toward .500 (4-game prior) → log-odds gap → points (`FormScale` 9.0/unit) + 1.5 pt home field + last-5 momentum |
 | Travel | shift | Body-clock penalty from crossing time zones, added to the spread and form margins (the moneyline already prices travel, so it is left alone) |
 
 The blended probability picks the winner; the margin blend plus the market
@@ -456,6 +460,23 @@ get the check — travel matters even without home field.
 This appears as the `TZ adj` column (points, home perspective) plus a
 `Travel` text column (`SF 2h E -> +1.50 DAL`) in the CSV/Markdown, and is
 called out in the console notes whenever it moves a game by 0.5 points or more.
+
+### Last-5 momentum (web app)
+
+`data/team-form-<season>.json` caches each team's completed games from ESPN's
+team schedules. For every slate game, the web model takes both teams' last five
+completed games **strictly before that kickoff** (so past results never leak
+into an earlier projection) and computes a recency-weighted average point
+differential: newest game weight 5, oldest weight 1. The gap between the home
+and away ratings is multiplied by `momScale` (default `0.5`), capped at
+`±momCap` (default `6.0` points), and shrunk when either team has fewer than
+`momCount` (default `5`) games. That adjustment is folded into the existing
+form prior; it does not change the component weights.
+
+The picks board's **Momentum** column shows each team's last-5 record and
+average margin; hover for the game-by-game results. Refresh the cache from
+**Tools & data → Team form**, or run `node scripts/fetch-team-form.js`. Set
+`momScale=0` on the API to turn the model effect off while keeping the display.
 
 
 Why the market carries 80%: closing NFL lines are the most accurate public

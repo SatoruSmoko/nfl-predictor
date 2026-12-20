@@ -66,7 +66,7 @@
                 <tr>
                   <th>Time</th><th>Matchup</th><th>Pick</th><th class="num">Win %</th>
                   <th>Conf</th><th class="num">Proj score</th><th class="num">Margin</th>
-                  <th class="num">Total</th><th class="num">Edge</th><th>H2H5</th><th>Travel</th>
+                  <th class="num">Total</th><th class="num">Edge</th><th>H2H5</th><th>Momentum</th><th>Travel</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -194,6 +194,9 @@
               <button id="btn-h2h" class="btn" type="button">
                 <span>Head-to-head (ESPN)</span><small>upcoming games · ~1–2 min</small>
               </button>
+              <button id="btn-team-form" class="btn" type="button">
+                <span>Team form (ESPN)</span><small>last 5 completed · momentum</small>
+              </button>
               <button id="btn-game-lines" class="btn" type="button">
                 <span>Game lines (ESPN)</span><small>spreads/totals · upcoming only</small>
               </button>
@@ -220,6 +223,14 @@
             <p>Every prop on the board is checked against the player's <b>last five game logs</b> (strictly before that slate game). The line is the same number you can bet now. A <b>5/5</b> means the stat cleared that line in all five games, on the side the model likes.</p>
             <p><b>Over</b> needs the actual stat to be greater than the line. <b>Under</b> needs it to be lower. Pushes are losses for this count. If fewer than five games are available, the count shows the smaller sample (for example <b>3/3</b>) and is never treated as a streak.</p>
             <p>Streaks are an <b>indicator, not a guarantee</b>: role, opponent, injuries and game script still matter. The model's edge (z) is the forecast; the L5 count is confirmation. When the two disagree, treat it as a warning rather than a reason to bet.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>How the momentum column works</h2></div>
+          <div class="prose">
+            <p>Team form is cached from ESPN team schedules: every completed game for all 32 teams. Before each slate game, the model takes both teams' <b>last five completed games strictly before kickoff</b> and computes a recency-weighted average point differential (newest game weighted 5, oldest 1).</p>
+            <p>The <b>Momentum</b> column shows each team's last-5 record and average margin (points for minus points against); hover for the game-by-game results. The model folds the home-minus-away rating gap into its form component, capped and shrunk for short samples, so it is a weak prior rather than a standalone prediction.</p>
           </div>
         </div>
 

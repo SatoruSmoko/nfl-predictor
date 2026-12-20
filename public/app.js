@@ -207,6 +207,7 @@ function renderPicks() {
         <td class="num">${one(r.expTotal)}</td>
         <td class="num ${Number(r.edge) >= 0 ? "side-over" : "side-under"}">${signed(r.edge)}</td>
         <td title="${esc(r.h2hDetail)}">${esc(r.h2h5)}</td>
+        <td>${momentumCell(r)}</td>
         <td class="dim">${travel}</td>
       </tr>`;
     }).join("");
@@ -216,6 +217,26 @@ function renderPicks() {
   $("#notes").innerHTML = notes.length
     ? notes.map((n) => `<li>${esc(n)}</li>`).join("")
     : `<li>No travel or market-disagreement flags for this slate.</li>`;
+}
+
+function formMini(abbr, f) {
+  if (!f || !f.n) {
+    return `<div class="mom-row"><span class="dim">${esc(abbr)}</span> <span class="dim">n/a</span></div>`;
+  }
+  const cls = Number(f.avgDiff) > 0 ? "side-over" : Number(f.avgDiff) < 0 ? "side-under" : "";
+  const rec = `${f.w}-${f.l}${f.t ? `-${f.t}` : ""}`;
+  return `<div class="mom-row"><span class="dim">${esc(abbr)}</span> <b>${esc(rec)}</b> <span class="${cls}">${signed(f.avgDiff)}</span></div>`;
+}
+
+function momentumCell(r) {
+  const adj = Number(r.momentumPts || 0);
+  const bits = [
+    r.awayL5 && r.awayL5.detail ? `${r.awayAbbr} last ${r.awayL5.n}: ${r.awayL5.detail}` : `${r.awayAbbr} last 5: n/a`,
+    r.homeL5 && r.homeL5.detail ? `${r.homeAbbr} last ${r.homeL5.n}: ${r.homeL5.detail}` : `${r.homeAbbr} last 5: n/a`
+  ];
+  if (Math.abs(adj) >= 0.05) bits.push(`Model momentum ${signed(adj, 2)} pts to ${adj > 0 ? r.homeAbbr : r.awayAbbr}`);
+  return `<div class="mom" title="${esc(bits.join("\n"))}">` +
+    `${formMini(r.awayAbbr, r.awayL5)}${formMini(r.homeAbbr, r.homeL5)}</div>`;
 }
 
 function stat(label, value, sub, tone = "") {
@@ -704,6 +725,9 @@ async function loadStatus() {
       ["Game logs", s.logs.available
         ? `${s.logs.players} player(s) · ${s.logs.season} season · generated ${String(s.logs.generated || "").slice(0, 16).replace("T", " ")}`
         : "not loaded (run Game logs)"],
+      ["Team form", s.form && s.form.available
+        ? `${s.form.teams} team(s) · ${s.form.games} game(s) · generated ${String(s.form.generated || "").slice(0, 16).replace("T", " ")}`
+        : "not loaded (run Team form)"],
       ["Weather", s.weather && s.weather.available
         ? `${s.weather.games} game(s) · ${weatherSourceName(s.weather.source)} · ${String(s.weather.fetchedAt || "").slice(0, 16).replace("T", " ")} UTC`
         : "loads automatically (no key)"],
@@ -753,6 +777,7 @@ async function runJob(kind, opts = {}) {
   const labels = {
     logs: "Refreshing game logs from ESPN...",
     h2h: "Rebuilding head-to-head cache from ESPN...",
+    "team-form": "Refreshing team last-5 form from ESPN...",
     "game-lines": "Refreshing game lines from ESPN...",
     weather: "Fetching game-day weather from Open-Meteo...",
     lines: "Fetching player prop lines from The Odds API..."
@@ -773,6 +798,10 @@ async function runJob(kind, opts = {}) {
       const skipped = (res.skippedStarted || []).length;
       msg = `${res.pairs} matchup(s), ${res.games} game(s) cached in ${res.seconds}s` +
         (skipped ? ` · ${skipped} started game(s) skipped.` : ".");
+    }
+    if (kind === "team-form") {
+      msg = `${res.teams} team(s), ${res.games} completed game(s) cached in ${res.seconds}s` +
+        (res.failed ? ` · ${res.failed} failed.` : ".");
     }
     if (kind === "lines") {
       const skipped = (res.skippedStarted || []).length;
@@ -1002,6 +1031,7 @@ function bindControls() {
 
   $("#btn-logs").addEventListener("click", () => runJob("logs"));
   $("#btn-h2h").addEventListener("click", () => runJob("h2h"));
+  $("#btn-team-form").addEventListener("click", () => runJob("team-form"));
   $("#btn-game-lines").addEventListener("click", () => runJob("game-lines"));
   $("#btn-weather").addEventListener("click", () => runJob("weather"));
   $("#btn-lines").addEventListener("click", () => runJob("lines"));
