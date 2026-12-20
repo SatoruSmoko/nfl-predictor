@@ -138,3 +138,39 @@ test("position filter keeps only that position", () => {
     ["RB One", "WR One", "QB One"]
   );
 });
+
+test("prop filter keeps only that prop and combines with position", () => {
+  const a = row({ player: "A", prop: "Rec yds", pos: "WR", zRaw: 2.0, seq: 1 });
+  const b = row({ player: "B", prop: "Rush yds", pos: "RB", zRaw: 3.0, seq: 2 });
+  const c = row({ player: "C", prop: "Rec yds", pos: "TE", zRaw: 1.0, seq: 3 });
+  assert.deepEqual(
+    selectGameRows([a, b, c], { prop: "Rec yds", perGame: 9, minZ: 0 }).map((r) => r.player),
+    ["A", "C"]
+  );
+  assert.deepEqual(
+    selectGameRows([a, b, c], { prop: "rec yds", position: "TE", perGame: 9, minZ: 0 }).map((r) => r.player),
+    ["C"]
+  );
+});
+
+test("hit filters and show all return every matching prop instead of a top-N cut", () => {
+  const fivePass = row({ player: "Dup", prop: "Pass yds", l5N: 5, l5Hits: 5, l5: "5/5", streak: true, zRaw: 0.1, seq: 1 });
+  const fiveRush = row({ player: "Dup", prop: "Rush yds", l5N: 5, l5Hits: 5, l5: "5/5", streak: true, zRaw: 0.05, seq: 2 });
+  const fiveRec = row({ player: "Low", prop: "Rec yds", l5N: 5, l5Hits: 5, l5: "5/5", streak: true, zRaw: 0.2, seq: 3 });
+  const four = row({ player: "Four", prop: "Rec", l5N: 5, l5Hits: 4, l5: "4/5", streak: false, zRaw: 3.0, seq: 4 });
+  const cold = row({ player: "Cold", prop: "Rec", l5N: 5, l5Hits: 1, l5: "1/5", streak: false, zRaw: 4.0, seq: 5 });
+  const all = [fivePass, fiveRush, fiveRec, four, cold];
+
+  assert.deepEqual(
+    selectGameRows(all, { streakOnly: true, perGame: 1, minZ: 5 }).map((r) => `${r.player}:${r.prop}`),
+    ["Low:Rec yds", "Dup:Pass yds", "Dup:Rush yds"]
+  );
+  assert.deepEqual(
+    selectGameRows(all, { minHits: 5, perGame: 1, minZ: 5 }).map((r) => `${r.player}:${r.prop}`),
+    ["Low:Rec yds", "Dup:Pass yds", "Dup:Rush yds"]
+  );
+  assert.deepEqual(
+    selectGameRows(all, { all: true, perGame: 1, minZ: 5 }).map((r) => `${r.player}:${r.prop}`),
+    ["Cold:Rec", "Four:Rec", "Low:Rec yds", "Dup:Pass yds", "Dup:Rush yds"]
+  );
+});

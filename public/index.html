@@ -107,6 +107,11 @@
               <option value="TE">TE</option>
             </select>
           </label>
+          <label class="field">Prop
+            <select id="prop">
+              <option value="">Any</option>
+            </select>
+          </label>
           <label class="field">Game
             <select id="game">
               <option value="">All games</option>
@@ -119,7 +124,7 @@
             </select>
           </label>
           <label class="check"><input type="checkbox" id="streak-only"> Only 5/5</label>
-          <label class="check"><input type="checkbox" id="show-all"> All players</label>
+          <label class="check" title="Show every matching prop, regardless of L5 hits or per-game cap"><input type="checkbox" id="show-all"> Show all</label>
           <label class="field grow">Search
             <input type="search" id="search" placeholder="Player, team, position, prop or game...">
           </label>
@@ -131,6 +136,7 @@
           <div class="card-head">
             <h2>Last-5 hit board</h2>
             <span id="streak-note" class="muted"></span>
+            <button id="streak-toggle" class="btn ghost tiny" type="button" hidden></button>
           </div>
           <div id="streak-grid" class="streak-grid"></div>
           <div id="streak-empty" class="empty" hidden>

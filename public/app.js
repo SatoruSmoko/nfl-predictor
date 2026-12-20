@@ -7,6 +7,7 @@ const LS = {
   filters: "nfl.filters.v1"
 };
 
+const PROPS = ["Pass yds", "Pass TD", "INT", "Rush yds", "Carries", "Rec", "Rec yds", "Rush TD", "Rec TD"];
 const POSITIONS = ["QB", "RB", "WR", "TE"];
 const POS_NAMES = {
   QB: "quarterback",
@@ -29,6 +30,7 @@ const state = {
     minZ: 0.45,
     minHits: 0,
     position: "",
+    prop: "",
     game: "",
     streakOnly: false,
     showAll: false,
@@ -115,6 +117,7 @@ function queryString() {
   q.set("minZ", String(f.minZ));
   q.set("minHits", String(f.minHits));
   q.set("position", f.position || "");
+  q.set("prop", f.prop || "");
   q.set("streakOnly", f.streakOnly ? "1" : "0");
   q.set("showAll", f.showAll ? "1" : "0");
   q.set("sort", f.sort);
@@ -263,6 +266,7 @@ function searchFilteredRows(rows) {
   let out = f.game ? rows.filter((r) => r.game === f.game) : rows;
   const activePos = f.position || positionFromSearch(f.search);
   if (activePos) out = out.filter((r) => r.pos === activePos);
+  if (f.prop) out = out.filter((r) => r.prop === f.prop);
   const search = f.search.trim().toLowerCase();
   if (search && !positionFromSearch(search)) {
     out = out.filter((r) => matchesSearch(r, search));
@@ -284,30 +288,90 @@ function positionFromSearch(term) {
   return "";
 }
 
+function isFive(row) {
+  return row.l5N >= 5 && row.l5Hits === 5;
+}
+
+function applyHitFilters(rows, f) {
+  let out = rows;
+  if (f.minHits > 0) out = out.filter((r) => r.l5N >= 5 && r.l5Hits >= f.minHits);
+  if (f.streakOnly) out = out.filter((r) => r.streak);
+  return out;
+}
+
+// Stable sort that lifts 5/5 rows to the top without changing the order of the rest.
+function withFiveFirst(rows) {
+  return rows.slice().sort((a, b) => Number(isFive(b)) - Number(isFive(a)));
+}
+
+function compareBySort(a, b, sort) {
+  if (sort === "streak") {
+    return b.l5Hits - a.l5Hits || b.l5N - a.l5N || Math.abs(b.zRaw) - Math.abs(a.zRaw);
+  }
+  return Math.abs(b.zRaw) - Math.abs(a.zRaw);
+}
+
+function gameScopedRows(gameName) {
+  const f = state.filters;
+  let rows = allPropRows().filter((r) => r.game === gameName);
+  if (f.position) rows = rows.filter((r) => r.pos === f.position);
+  if (f.prop) rows = rows.filter((r) => r.prop === f.prop);
+  // Prefer real book lines when this game/prop scope has them; otherwise
+  // fall back to role-baseline estimates instead of showing an empty table.
+  const book = rows.filter((r) => r.src === "book");
+  if (book.length) rows = book;
+  rows = applyHitFilters(rows, f);
+
+  const everyRow = f.showAll || f.streakOnly || f.minHits > 0;
+  let list;
+  if (everyRow) {
+    list = rows.slice();
+  } else {
+    const best = new Map();
+    for (const r of rows) {
+      const cur = best.get(r.player);
+      if (!cur || Math.abs(r.zRaw) > Math.abs(cur.zRaw)) best.set(r.player, r);
+    }
+    list = Array.from(best.values());
+  }
+  list.sort((a, b) => compareBySort(a, b, f.sort));
+  list = withFiveFirst(list);
+  if (everyRow) return list;
+
+  // 5/5 props always lead the game view and are never cut by the per-game
+  // cap or the z threshold; the remaining slots go to the best edges.
+  const five = list.filter(isFive);
+  const others = list.filter((r) => !isFive(r) && Math.abs(r.zRaw) >= f.minZ);
+  return five.concat(others.slice(0, Math.max(0, f.perGame - five.length)));
+}
+
 function visiblePropRows() {
   const d = state.dashboard;
   if (!d) return [];
   const f = state.filters;
   const search = f.search.trim().toLowerCase();
-  const inGame = (rows) => f.game ? rows.filter((r) => r.game === f.game) : rows;
 
   if (search) {
     const searchPos = positionFromSearch(search);
     let rows = searchPos
       ? allPropRows().filter((r) => r.pos === searchPos)
       : allPropRows().filter((r) => matchesSearch(r, search));
-    rows = inGame(rows);
+    if (f.game) rows = rows.filter((r) => r.game === f.game);
     if (f.position) rows = rows.filter((r) => r.pos === f.position);
-    if (f.minHits > 0) rows = rows.filter((r) => r.l5N >= 5 && r.l5Hits >= f.minHits);
-    if (f.streakOnly) rows = rows.filter((r) => r.streak);
-    rows.sort(f.sort === "streak"
-      ? (a, b) => b.l5Hits - a.l5Hits || b.l5N - a.l5N || Math.abs(b.zRaw) - Math.abs(a.zRaw)
-      : (a, b) => Math.abs(b.zRaw) - Math.abs(a.zRaw));
-    return rows.slice(0, 400);
+    if (f.prop) rows = rows.filter((r) => r.prop === f.prop);
+    rows = applyHitFilters(rows, f);
+    rows.sort((a, b) => compareBySort(a, b, f.sort));
+    if (f.game) rows = withFiveFirst(rows);
+    const showEveryRow = f.showAll || f.streakOnly || f.minHits > 0;
+    return rows.slice(0, showEveryRow ? rows.length : 400);
   }
 
-  const picks = inGame((d.props.games || []).flatMap((g) => g.picks || []));
-  return f.position ? picks.filter((r) => r.pos === f.position) : picks;
+  if (f.game) return gameScopedRows(f.game);
+
+  let picks = (d.props.games || []).flatMap((g) => g.picks || []);
+  if (f.position) picks = picks.filter((r) => r.pos === f.position);
+  if (f.prop) picks = picks.filter((r) => r.prop === f.prop);
+  return picks;
 }
 
 function l5Cell(row) {
@@ -337,16 +401,20 @@ function renderProps() {
   const selectedGame = f.game ? games.find((g) => g.matchup === f.game) : null;
   const selectedRows = selectedGame ? (selectedGame.rows || []) : [];
   const selectedBook = selectedRows.filter((r) => r.src === "book");
-  const scopeLabel = selectedGame ? `${selectedGame.matchup} · ` : "";
+  const filterBits = [selectedGame ? selectedGame.matchup : "", f.prop, f.position].filter(Boolean);
+  const scopeLabel = filterBits.length ? `${filterBits.join(" · ")} · ` : "";
 
   $("#prop-count").textContent = scopeLabel + (search
-    ? `${rows.length} match${rows.length === 1 ? "" : "es"} (all markets)`
-    : `${rows.length} ${f.position ? f.position + " " : ""}target${rows.length === 1 ? "" : "s"} · best market per player`);
+    ? `${rows.length} match${rows.length === 1 ? "" : "es"}`
+    : f.showAll || f.streakOnly || f.minHits > 0
+      ? `${rows.length} ${f.position ? f.position + " " : ""}row${rows.length === 1 ? "" : "s"}`
+      : `${rows.length} ${f.position ? f.position + " " : ""}target${rows.length === 1 ? "" : "s"} · best market per player`);
 
   const s = d.props.summary || {};
+  const scopeSub = [s.position, s.prop].filter(Boolean).join(" · ");
   $("#prop-stats").innerHTML = [
     stat("Targets", s.selected || 0,
-      `${s.position ? s.position + " · " : ""}${s.targetGames || 0} of ${s.games || 0} games`, "accent"),
+      `${scopeSub ? scopeSub + " · " : ""}${s.targetGames || 0} of ${s.games || 0} games`, "accent"),
     stat("5/5 props", s.fiveOfFive || 0, `${s.fourOfFive || 0} at 4/5+ · ${s.priced ? "real lines" : "est lines"}`, "amber"),
     stat("Players matched", s.matchedPlayers || 0, `${s.propPlayers || 0} with props · ${s.rows || 0} rows`, "blue"),
     stat("Game logs", d.props.logs && d.props.logs.available ? d.props.logs.players : "none",
@@ -381,11 +449,11 @@ function renderProps() {
       }
     } else if (selectedGame) {
       empty.textContent = (d.props.logs && d.props.logs.available)
-        ? `No ${selectedGame.matchup} props matched these filters. Lower the z threshold, clear the search, or turn off the streak filter.`
+        ? `No ${selectedGame.matchup} props matched these filters. Lower the z threshold, clear the search or prop filter, or turn off the streak filter.`
         : `No ${selectedGame.matchup} props matched. Game logs are not loaded yet; the board still works, but L5 will show —.`;
     } else {
       empty.textContent = (d.props.logs && d.props.logs.available)
-        ? "No props matched these filters. Lower the z threshold, clear the search, or turn off the streak filter."
+        ? "No props matched these filters. Lower the z threshold, clear the search or prop filter, or turn off the streak filter."
         : "No prop targets matched. Game logs are not loaded yet; the board still works, but L5 will show —.";
     }
   } else {
@@ -418,6 +486,7 @@ function renderStreakBoard() {
   const grid = $("#streak-grid");
   const empty = $("#streak-empty");
   const note = $("#streak-note");
+  const toggle = $("#streak-toggle");
   const f = state.filters;
   const activePos = f.position || positionFromSearch(f.search);
   const rows = searchFilteredRows(allPropRows());
@@ -428,6 +497,7 @@ function renderStreakBoard() {
     grid.innerHTML = "";
     empty.hidden = false;
     note.textContent = "no game logs loaded";
+    if (toggle) toggle.hidden = true;
     return;
   }
   empty.hidden = true;
@@ -435,55 +505,62 @@ function renderStreakBoard() {
   // Prefer real book lines for the headline board; fall back to role-baseline
   // estimates only when the slate has no priced props at all.
   const priced = rows.filter((r) => r.src === "book");
-  const pool = priced.length ? priced : rows;
+  let pool = priced.length ? priced : rows;
   const usingBook = priced.length > 0;
+  pool = applyHitFilters(pool, f);
 
-  const hot = pool
-    .filter((r) => r.l5N >= 5 && r.l5Hits >= 4)
-    .sort((a, b) =>
-      b.l5Hits - a.l5Hits ||
-      b.l5N - a.l5N ||
-      Math.abs(b.zRaw) - Math.abs(a.zRaw));
-
-  // Strong hits come first, but the board never hides a game's best plays:
-  // when a game has no 4/5 or 5/5 prop, the top available edges still fill it.
-  const seen = new Set();
-  const unique = [];
-  const take = (list) => {
-    for (const r of list) {
-      if (unique.length >= 12) return;
-      const k = `${r.game}|${r.player}|${r.prop}`;
-      if (seen.has(k)) continue;
-      seen.add(k);
-      unique.push(r);
-    }
-  };
-  take(hot);
-  const hotShown = unique.length;
-  take(pool.slice().sort((a, b) =>
+  // 5/5 first, then 4/5, then the rest by hit count and edge.
+  const sorted = pool.slice().sort((a, b) =>
     b.l5Hits - a.l5Hits ||
     b.l5N - a.l5N ||
-    Math.abs(b.zRaw) - Math.abs(a.zRaw)));
+    Math.abs(b.zRaw) - Math.abs(a.zRaw));
+
+  // The compact board always shows every 5/5 match (never hidden by the
+  // 12-card cap) and fills the remaining cards with the best available plays.
+  // "Show all" / any hit-streak filter expands to every matching prop.
+  const showEvery = f.showAll || f.streakOnly || f.minHits > 0;
+  const five = sorted.filter(isFive);
+  const rest = sorted.filter((r) => !isFive(r));
+  const visible = showEvery
+    ? sorted
+    : five.concat(rest.slice(0, Math.max(0, 12 - five.length)));
 
   const srcLabel = usingBook ? "real lines" : "est lines";
-  const scopeLabel = [f.game, activePos].filter(Boolean).join(" · ");
+  const scopeLabel = [f.game, f.prop, activePos].filter(Boolean).join(" · ");
   const scopePrefix = scopeLabel ? `${scopeLabel} · ` : "";
   const scopeText = scopeLabel || "this slate";
-  const fiveCount = unique.filter((r) => r.l5N >= 5 && r.l5Hits === 5).length;
-  const filled = unique.length > hotShown;
-  note.textContent = unique.length
-    ? hotShown
-      ? `${scopePrefix}${unique.length} shown · ${fiveCount} at 5/5${filled ? " · rest best available" : ""} · ${srcLabel} · click to filter`
-      : `${scopePrefix}no 4/5+ hit · best available · ${srcLabel} · click to filter`
-    : `no props loaded for ${scopeText}`;
+  const fiveCount = visible.filter(isFive).length;
+  const filled = visible.length > fiveCount;
+  const hiddenCount = pool.length - visible.length;
 
-  if (!unique.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No player props are loaded for this scope yet. Fetch lines in Tools &amp; data.</div>`;
+  if (!visible.length) {
+    note.textContent = `no props match ${scopeText}`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No player props matched these filters for ${esc(scopeText)}. Clear the prop, game or L5 filters, or turn off Only 5/5.</div>`;
+    if (toggle) toggle.hidden = true;
     return;
   }
 
-  grid.innerHTML = unique.map((r) => {
-    const cls = r.l5Hits >= 5 ? "" : r.l5Hits >= 4 ? " warm" : " cold";
+  const countText = visible.length === pool.length
+    ? `${visible.length} shown`
+    : `${visible.length} of ${pool.length} shown`;
+  const hitText = fiveCount ? `${fiveCount} at 5/5` : "no 5/5 hit";
+  const mixText = filled ? (fiveCount ? " · rest best available" : " · best available") : "";
+  note.textContent = `${scopePrefix}${countText} · ${hitText}${mixText} · ${srcLabel} · click to filter`;
+
+  if (toggle) {
+    toggle.hidden = false;
+    if (f.showAll) {
+      toggle.textContent = "Top hits only";
+      toggle.title = "Hide lower-hit props and return to the compact board";
+    } else {
+      toggle.hidden = hiddenCount <= 0;
+      toggle.textContent = `Show all ${pool.length}`;
+      toggle.title = `Show all ${pool.length} matching props, regardless of L5 hits`;
+    }
+  }
+
+  grid.innerHTML = visible.map((r) => {
+    const cls = isFive(r) ? "" : r.l5Hits >= 4 ? " warm" : " cold";
     const values = (r.l5Values || []).slice(0, 5).join(" · ");
     const wx = weatherShort(weatherByGame.get(r.game));
     return `<div class="streak-item${cls}" data-player="${esc(r.player)}" title="Filter to ${esc(r.player)}">
@@ -533,15 +610,14 @@ function renderPositionBoard() {
     return;
   }
 
-  // Prefer real book lines; fall back to estimates only when none are priced.
-  const all = allPropRows();
-  const priced = all.filter((r) => r.src === "book");
-  const base = priced.length ? priced : all;
-  const usingBook = priced.length > 0;
-
+  // Prefer real book lines; fall back to estimates when the current
+  // game/prop/position scope has none priced.
   const activePos = f.position || positionFromSearch(f.search);
+  const scopedAll = searchFilteredRows(allPropRows());
+  const priced = scopedAll.filter((r) => r.src === "book");
+  const scoped = priced.length ? priced : scopedAll;
+  const usingBook = priced.length > 0;
   const positions = activePos ? POSITIONS.filter((p) => p === activePos) : POSITIONS;
-  const scoped = searchFilteredRows(base);
   grid.classList.toggle("single", Boolean(activePos));
   const groups = positions.map((pos) => {
     let rows = scoped.filter((r) => r.pos === pos);
@@ -555,13 +631,14 @@ function renderPositionBoard() {
       const cur = best.get(r.player);
       if (!cur || Math.abs(r.zRaw) > Math.abs(cur.zRaw)) best.set(r.player, r);
     }
-    const list = Array.from(best.values());
+    let list = Array.from(best.values());
     if (f.sort === "streak") {
       list.sort((a, b) =>
         b.l5Hits - a.l5Hits || b.l5N - a.l5N || Math.abs(b.zRaw) - Math.abs(a.zRaw));
     } else {
       list.sort((a, b) => Math.abs(b.zRaw) - Math.abs(a.zRaw));
     }
+    if (f.game) list = withFiveFirst(list);
     return { pos, rows: list.slice(0, 5), total: list.length };
   });
 
@@ -763,6 +840,25 @@ function weatherBadge(w) {
   return `<span class="wx${cls}" title="${esc(title)}">${esc(short)}</span>`;
 }
 
+function syncPropOptions() {
+  const sel = $("#prop");
+  if (!sel || !state.dashboard) return;
+  const rows = allPropRows();
+  const extra = Array.from(new Set(rows.map((r) => r.prop))).filter((p) => p && !PROPS.includes(p));
+  const present = PROPS.concat(extra).filter((p) => rows.some((r) => r.prop === p));
+  const sig = present.join("|");
+  if (sel.dataset.sig !== sig) {
+    sel.innerHTML = `<option value="">Any</option>` +
+      present.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+    sel.dataset.sig = sig;
+  }
+  if (state.filters.prop && !present.includes(state.filters.prop)) {
+    state.filters.prop = "";
+    saveFilters();
+  }
+  sel.value = state.filters.prop || "";
+}
+
 function syncGameOptions() {
   const sel = $("#game");
   if (!sel || !state.dashboard) return;
@@ -795,6 +891,7 @@ function syncControls() {
   $("#min-z").value = f.minZ;
   $("#min-hits").value = String(f.minHits);
   $("#position").value = f.position || "";
+  syncPropOptions();
   syncGameOptions();
   $("#sort").value = f.sort;
   $("#streak-only").checked = f.streakOnly;
@@ -861,6 +958,12 @@ function bindControls() {
     renderProps();   // filter the table and boards immediately
     reloadSoon();    // refresh server-selected picks and summary counts
   });
+  $("#prop").addEventListener("change", (e) => {
+    state.filters.prop = e.target.value || "";
+    saveFilters();
+    renderProps();   // filter the board and table immediately
+    reloadNow();     // re-select one market per player inside the chosen prop
+  });
   $("#game").addEventListener("change", (e) => {
     state.filters.game = e.target.value || "";
     saveFilters();
@@ -878,6 +981,15 @@ function bindControls() {
   });
   $("#show-all").addEventListener("change", (e) => {
     state.filters.showAll = e.target.checked;
+    saveFilters();
+    renderProps();
+    reloadSoon();
+  });
+  $("#streak-toggle").addEventListener("click", () => {
+    state.filters.showAll = !state.filters.showAll;
+    syncControls();
+    saveFilters();
+    renderProps();
     reloadSoon();
   });
   $("#search").addEventListener("input", (e) => {

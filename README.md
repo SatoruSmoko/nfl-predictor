@@ -142,35 +142,41 @@ Every prop row and the dedicated **Last-5 hit board** show how many of the
 player's last five games cleared the current line on the side the model likes:
 
 - `5/5` means all five cleared it; `4/5`, `3/5` and so on are partial hits.
-- The **Last-5 hit board** lists 4/5 and 5/5 props first, then fills the
-  remaining cards with the best available plays, so a game with no strong hit
-  still shows its top edges instead of an empty board.
+- The **Last-5 hit board** lists 5/5 props first (every 5/5 matching the
+  current filters is always shown, never cut off by the card cap), then 4/5
+  props, then fills the remaining cards with the best available plays.
+- **Show all** (the toolbar checkbox or the board's **Show all N** button)
+  expands the board and the target table to every matching prop, regardless of
+  L5 hits or the per-game cap. **Only 5/5**, **Min L5 hits** and the **Prop**
+  picker scope both the table and the boards.
 - Only games **strictly before** the slate game's kickoff are counted, so a
   later result can never leak into an earlier pick.
 - **Over** needs the stat to be greater than the line; **Under** needs it to be
   lower. Pushes count as misses.
 - Fewer than five games shows the real sample (`3/3`) and is never labelled a
   streak.
-- Use **Min L5 hits** (Any, 3+, 4+, 5/5) or **Only 5/5** to filter the board,
-  and **Sort → Hit streak first** to rank by the indicator.
+- Use **Min L5 hits** (Any, 3+, 4+, 5/5) or **Only 5/5** to see every matching
+  prop, and **Sort → Hit streak first** to rank by the indicator.
 - When a real book-line file is loaded for the slate, the headline counts, the
   **Last-5 hit board** and the target list use those priced props only. A player
   with no book line still shows up when you search for them, marked `est`
-  (role-baseline estimate). A slate with no book lines falls back to estimating
-  every prop.
+  (role-baseline estimate). A slate or prop with no book lines falls back to
+  estimating every prop.
 
 The colors in the sequence (`W L W W W`) are the last five games, most recent
 first. Streaks are confirmation, not a guarantee: the edge (`z`) remains the
 forecast, and role, opponent, injuries and game script still matter.
 
-### Position views
+### Position and prop views
 
 Use the **Position** picker to scope the target table, stats and both boards to
-QB, RB, WR or TE. The **Top 5 by position** board ranks the best five targets at
-each position by model edge (one market per player, real book lines when
-available); click a row to filter the table to that player. The search box also
-understands `QB`, `quarterback`, `RB`, `running back`, `WR`, `wide receiver`,
-`TE` and `tight end`, including plurals.
+QB, RB, WR or TE, and the **Prop** picker to scope them to a single market
+(Pass yds, Pass TD, INT, Rush yds, Carries, Rec, Rec yds, Rush TD or Rec TD).
+The **Top 5 by position** board ranks the best five targets at each position by
+model edge (one market per player, real book lines when available); click a row
+to filter the table to that player. The search box also understands `QB`,
+`quarterback`, `RB`, `running back`, `WR`, `wide receiver`, `TE` and `tight end`,
+including plurals.
 
 The same search box matches teams as well as players: `Eagles`,
 `Philadelphia`, `PHI`, `Bills` or `Buffalo` all filter the target table and
@@ -180,10 +186,12 @@ so `PHI` shows Eagles players only and does not also pull in the Dolphins.
 ### Game picker
 
 The **Game** picker in **Player props** scopes the target table, stats and both
-boards to one matchup. If that game has no prop rows yet, the empty state offers
-to fetch props for that game only; confirm the prompt and the app uses The Odds
-API for that matchup without replacing the other games in the CSV. Games whose
-kickoff has passed are marked **started** and cannot be fetched again.
+boards to one matchup. Within a selected game, 5/5 props are listed first for
+the current prop/game scope, and **Show all** reveals every matching prop. If
+that game has no prop rows yet, the empty state offers to fetch props for that
+game only; confirm the prompt and the app uses The Odds API for that matchup
+without replacing the other games in the CSV. Games whose kickoff has passed are
+marked **started** and cannot be fetched again.
 
 ### Weather
 

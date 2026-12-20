@@ -8,7 +8,7 @@ import {
   DATA_DIR, listSlates, defaultSlate, loadSlate, loadUsage, loadH2H,
   loadLines, loadLogs
 } from "./lib/data.js";
-import { runPredictor, runProps, annotateStreaks, selectGameRows } from "./lib/model.js";
+import { runPredictor, runProps, annotateStreaks, selectGameRows, VOL } from "./lib/model.js";
 import { buildLogs } from "./lib/logs.js";
 import { fetchLines } from "./lib/odds.js";
 import { buildH2H } from "./lib/h2h.js";
@@ -25,10 +25,17 @@ const PASSWORD = process.env.APP_PASSWORD || "";
 const USERNAME = process.env.APP_USERNAME || "";
 const ODDS_KEY = process.env.ODDS_API_KEY || "";
 const POSITIONS = new Set(["QB", "RB", "WR", "TE"]);
+const PROPS = Object.keys(VOL);
 
 function positionParam(query) {
   const pos = String(query.position || "").toUpperCase();
   return POSITIONS.has(pos) ? pos : "";
+}
+
+function propParam(query) {
+  const raw = String(query.prop || "").trim().toLowerCase();
+  if (!raw) return "";
+  return PROPS.find((p) => p.toLowerCase() === raw) || "";
 }
 
 const MIME = {
@@ -151,16 +158,24 @@ async function buildDashboard(slate, query) {
   const showAll = bool(query.showAll) || bool(query.allRows);
   const sort = query.sort === "streak" ? "streak" : "edge";
   const position = positionParam(query);
+  const prop = propParam(query);
   const startedGames = new Set(
     (slate.games || []).filter((g) => gameStarted(g)).map(gameLabel)
   );
 
+  let scoped = position ? props.all.filter((r) => r.pos === position) : props.all;
+  if (prop) scoped = scoped.filter((r) => r.prop === prop);
+  const bookRows = scoped.filter((r) => r.src === "book");
+  // Only require real book lines when the current scope actually has some; a
+  // prop or position with no priced rows falls back to role-baseline estimates.
+  const priced = lines.count > 0 && bookRows.length > 0;
+
   const games = props.games.map((g) => {
     const picks = selectGameRows(g.rows, {
       perGame, minZ, all: showAll, minHits, streakOnly, sort,
-      bookOnly: lines.count > 0, position
+      bookOnly: priced, position, prop
     });
-    const best = selectGameRows(g.rows, { perGame: 1, minZ: 0, all: false, sort, position })[0] || null;
+    const best = selectGameRows(g.rows, { perGame: 1, minZ: 0, all: false, sort, position, prop })[0] || null;
     return {
       date: g.date,
       time: g.time,
@@ -181,11 +196,8 @@ async function buildDashboard(slate, query) {
   });
 
   const selected = games.flatMap((g) => g.picks);
-  const scoped = position ? props.all.filter((r) => r.pos === position) : props.all;
-  const bookRows = scoped.filter((r) => r.src === "book");
   // When a real book-line file is loaded, headline L5 counts should describe
   // real lines, not the role-baseline estimates mixed into the same board.
-  const priced = lines.count > 0 && bookRows.length > 0;
   const pool = priced ? bookRows : scoped;
   const withStreak = pool.filter((r) => r.streak).length;
   const withFive = pool.filter((r) => r.l5N >= 5 && r.l5Hits === 5).length;
@@ -201,7 +213,7 @@ async function buildDashboard(slate, query) {
     teams: teamIndex(slate.games),
     scope: { all: scopeAll, date: pred.params.date },
     params: {
-      perGame, minZ, minHits, streakOnly, showAll, sort, position,
+      perGame, minZ, minHits, streakOnly, showAll, sort, position, prop,
       wml: pred.normalizedWml, wspread: pred.normalizedWspread, wform: pred.normalizedWform,
       sigma: pred.params.sigma, hfa: pred.params.hfa
     },
@@ -226,6 +238,7 @@ async function buildDashboard(slate, query) {
         rows: scoped.length,
         selected: selected.length,
         position,
+        prop,
         matchedPlayers,
         propPlayers,
         bookRows: bookRows.length,

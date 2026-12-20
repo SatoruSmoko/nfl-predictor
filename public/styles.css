@@ -185,6 +185,7 @@ input[type="number"] { width: 90px; }
   color: var(--text);
   box-shadow: none;
 }
+.btn.tiny { padding: 4px 10px; border-radius: 8px; font-size: 12px; }
 
 /* ----------------------------------------------------------------- cards --- */
 
