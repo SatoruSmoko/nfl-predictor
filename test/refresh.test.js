@@ -77,6 +77,55 @@ test("prop refresh never queries a game that already kicked off", async () => {
   assert.equal(calls.filter((u) => u.includes("/events/upcoming/odds")).length, 1);
 });
 
+test("prop refresh includes a Monday night game that kicks off after midnight UTC", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nfl-props-mnf-"));
+  const file = path.join(dir, "props-lines-2026-week15.csv");
+  const slate = {
+    season: 2026, week: 15,
+    games: [
+      slateGame({ date: "2026-12-14", time: "20:15", away: KC, home: CIN })
+    ]
+  };
+  const usage = {
+    teams: {
+      KC: [{ name: "Patrick Mahomes", role: "QB" }],
+      CIN: [{ name: "Joe Burrow", role: "QB" }]
+    }
+  };
+  const now = Date.parse("2026-12-14T12:00:00Z"); // Monday morning ET
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes("/events?")) {
+      return jsonResponse([
+        { id: "mnf", commence_time: "2026-12-15T01:15:00Z", away_team: KC.name, home_team: CIN.name }
+      ]);
+    }
+    if (u.includes("/events/mnf/odds")) {
+      return jsonResponse({
+        bookmakers: [{
+          key: "draftkings",
+          markets: [{ key: "player_pass_yds", outcomes: [{ description: "Patrick Mahomes", point: 250.5 }] }]
+        }]
+      });
+    }
+    throw new Error(`unexpected request: ${u}`);
+  };
+
+  let result;
+  try {
+    result = await fetchLines({
+      slate, usage, apiKey: "test", now, markets: ["Pass yds"], outFile: file
+    });
+  } finally {
+    globalThis.fetch = original;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.equal(result.events, 1);
+  assert.equal(result.rows, 1);
+  assert.equal(result.skippedStarted.length, 0);
+});
+
 test("prop refresh refuses a slate whose games all kicked off", async () => {
   const slate = {
     games: [slateGame({ date: "2026-12-13", time: "13:00", away: KC, home: CIN })]
